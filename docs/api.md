@@ -38,3 +38,29 @@ When a request has several wrong fields, `message` is the first field's message.
 | 403    | Logged in, but the role is not allowed                                   |
 | 404    | No record with this id, or a storekeeper opening another user's movement |
 | 409    | Valid, but it clashes with saved data (a name already used, a product with movements) |
+
+## Resources
+
+Text fields are trimmed by the server before they are checked and saved. An optional text field left out or empty is saved as `""`.
+
+### Category
+
+| Field         | Type   | Rules                                                                                             |
+| ------------- | ------ | ------------------------------------------------------------------------------------------------- |
+| `id`          | number | Set by the server                                                                                 |
+| `name`        | string | Required, 1–50 characters, unique ignoring upper and lower case                                   |
+| `description` | string | Optional, at most 200 characters                                                                  |
+
+Messages: "Name is required", "Name can have at most 50 characters", "Description can have at most 200 characters", "This name is already used" (409).
+
+### Supplier
+
+| Field     | Type   | Rules                                                                                                 |
+| --------- | ------ | ----------------------------------------------------------------------------------------------------- |
+| `id`      | number | Set by the server                                                                                     |
+| `name`    | string | Required, 1–80 characters, unique ignoring upper and lower case                                       |
+| `phone`   | string | Optional; when given, 9 or 10 digits starting with 0 (spaces are removed first)                       |
+| `email`   | string | Optional; when given, a valid email address, at most 100 characters                                   |
+| `address` | string | Optional, at most 200 characters                                                                      |
+
+Messages: "Name is required", "Name can have at most 80 characters", "Phone must be 9 or 10 digits and start with 0", "Email is not valid", "Email can have at most 100 characters", "Address can have at most 200 characters", "This name is already used" (409).
