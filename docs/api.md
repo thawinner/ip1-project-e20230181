@@ -64,3 +64,24 @@ Messages: "Name is required", "Name can have at most 50 characters", "Descriptio
 | `address` | string | Optional, at most 200 characters                                                                      |
 
 Messages: "Name is required", "Name can have at most 80 characters", "Phone must be 9 or 10 digits and start with 0", "Email is not valid", "Email can have at most 100 characters", "Address can have at most 200 characters", "This name is already used" (409).
+
+### Product
+
+| Field          | Type           | Rules                                                                                              |
+| -------------- | -------------- | -------------------------------------------------------------------------------------------------- |
+| `id`           | number         | Set by the server                                                                                  |
+| `sku`          | string         | Required; 3 letters, a dash and 4 digits (`DRK-0001`); changed to upper case first; unique          |
+| `name`         | string         | Required, 1–100 characters                                                                         |
+| `categoryId`   | number         | Required; an existing category                                                                     |
+| `supplierId`   | number or null | Optional (`null` = no supplier); when given, an existing supplier                                  |
+| `unit`         | string         | Required; one of `CASE`, `BOX`, `BAG`, `PACK`, `PIECE`                                             |
+| `costPrice`    | number         | Required; 0 or more, at most 2 decimal places (US dollars). Not sent to staff                      |
+| `quantity`     | number         | Set by the server: 0 for a new product, then changed only by stock movements                       |
+| `reorderLevel` | number         | Required; whole number from 0 to 10,000                                                            |
+| `targetLevel`  | number         | Required; whole number from 1 to 10,000, higher than `reorderLevel`                                |
+| `isActive`     | boolean        | Set by the server: `true` for a new product; `false` when archived (archive and restore endpoints) |
+| `imageUrl`     | string or null | Set by the server: `null` (product photos are a nice-to-have)                                      |
+
+A product is **low stock** when it is active and `quantity <= reorderLevel`.
+
+Messages: "SKU must be 3 letters, a dash and 4 digits, like DRK-0001", "Name is required", "Name can have at most 100 characters", "Choose a category", "Choose a supplier", "Choose a storage unit", "Cost price must be 0 or more", "Cost price can have at most 2 decimal places", "Reorder level must be a whole number, 0 or more", "Reorder level can be at most 10,000", "Target level must be a whole number, 1 or more", "Target level can be at most 10,000", "Target level must be higher than the reorder level", "SKU already exists" (409), "Archive it instead" (409, deleting a product with movements).
