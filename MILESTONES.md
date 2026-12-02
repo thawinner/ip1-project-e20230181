@@ -58,7 +58,7 @@ TODO
   - [x] Each resource and its fields, with types and rules (lengths, ranges, required or optional)
   - [x] One table row per endpoint: method, path, body, success status, error statuses
   - [x] Which routes need a login and which role (login is added in week 8)
-  - [ ] `db.json` from M1 has the same shape as the contract
+  - [x] `db.json` from M1 has the same shape as the contract
 - [ ] NestJS API with one module per resource (controller, service, DTOs)
   - [ ] NestJS project created (`npx @nestjs/cli new api`)
   - [ ] First module built in memory, with DTOs and validation

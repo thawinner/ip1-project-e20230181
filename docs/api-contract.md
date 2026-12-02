@@ -1,7 +1,8 @@
 # ShopStock API contract
 
 Base URL: `http://localhost:3000` (the web app reads it from `VITE_API_URL`). All bodies are JSON. Dates are
-ISO 8601 in UTC (`2026-10-01T08:00:00.000Z`). Text is trimmed by the server before it is checked; optional text
+ISO 8601 in UTC (`2026-10-01T08:00:00.000Z`); a day or month in a query (`since=2026-11-24`, `month=2026-11`)
+means that day or month in Phnom Penh time (UTC+7). Text is trimmed by the server before it is checked; optional text
 left out is saved as `""`. Fields not listed for a body are refused with 400. Fields "set by the server" are
 never accepted in a body.
 
@@ -98,10 +99,13 @@ in the tables. An `:id` that is not a whole number answers 400.
 default 10; above 50 is cut to 50). Filters combine. It answers a page: `{ items, total, page, perPage }`, where
 `total` counts all matching products. For staff, `status` is always `active`, `costPrice` is left out, and
 `sort=cost` or `sort=value` answers 400.
+`GET /products/options` answers every product at once (no pages) with only the fields that pickers, search and
+low-stock counts need, and no money, so it is the same for staff and managers.
 
 | Method | Path | Body | Success | Errors | Auth |
 | --- | --- | --- | --- | --- | --- |
 | GET | `/products?search=&categoryId=&supplierId=&stock=&status=&sort=&dir=&page=&perPage=` | | 200 Page of Product | 400 bad query value (page below 1, unknown sort) | Logged in |
+| GET | `/products/options` | | 200 `{ id, sku, name, unit, categoryId, supplierId, quantity, reorderLevel, isActive }[]` sorted by `name` (staff: active only) | | Logged in |
 | GET | `/products/:id` | | 200 Product (staff: no `costPrice`) | 400, 404 (staff: also archived) | Logged in |
 | POST | `/products` | sku, name, categoryId, supplierId?, unit, costPrice, reorderLevel, targetLevel | 201 Product with `quantity` 0, `isActive` true | 400 invalid or unknown field, 409 SKU already exists | Manager |
 | PATCH | `/products/:id` | any of the POST fields | 200 Product | 400, 404, 409 SKU already exists | Manager |
@@ -123,6 +127,7 @@ without `userId`; never `unitCost` or `appliedValue`; `sort=user` or `sort=value
 | Method | Path | Body | Success | Errors | Auth |
 | --- | --- | --- | --- | --- | --- |
 | GET | `/movements?productId=&userId=&type=&status=&reason=&since=&search=&sort=&dir=&page=&perPage=` | | 200 Page of StockMovement | 400 bad query value | Logged in |
+| GET | `/movements/export?` (same query as `/movements`, without `page` and `perPage`) | | 200 CSV file `shopstock-moves.csv` with every matching movement: Date (Phnom Penh time), Product, SKU, Type, Reason, Quantity, Stock after, Supplier, Invoice no., Recorded by, Status, Value | 400 bad query value | Manager |
 | GET | `/movements/:id` | | 200 StockMovement | 400, 404 (staff: also another user's movement) | Logged in |
 | POST | `/movements` | productId, type, reason, quantity, supplierId?, invoiceNo?, note? | 201 StockMovement (`APPLIED`, product quantity changes; or `PENDING`) | 400 invalid field, unknown product or not enough stock, 409 product archived | Logged in |
 | POST | `/products/:id/adjust` | counted, note | 201 StockMovement (`ADJUST`, `APPLIED`) | 400 invalid field or no difference, 404, 409 product archived | Manager |
@@ -171,3 +176,10 @@ suggested × costPrice`; products without a supplier are in a group with `suppli
 Monthly: only `APPLIED` movements in that month; values use each movement's `unitCost`; `categories` holds the
 in, out and losses per category (and per product inside it); `topToShop` is the 5 products sent to the shop
 most; a month with no movements answers zeros and empty lists.
+
+## Seed data
+
+`npx prisma db seed` fills the database from `web/db.json`, which it only reads. Ids stay the same. Each user's
+password from the `passwords` list is saved as a bcrypt `passwordHash` (the demo password is `shopstock1`).
+Dates in `db.json` have no time zone: they are read as Phnom Penh time and saved in UTC
+(`2026-09-01T08:00:00` → `2026-09-01T01:00:00.000Z`).
