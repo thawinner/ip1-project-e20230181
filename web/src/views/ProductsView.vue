@@ -15,7 +15,7 @@ import ErrorState from '@/components/states/ErrorState.vue'
 import { productGroupBys, type ProductGroup } from '@/components/products/groups'
 import { groupRows, resetTag, viewTags, type DefaultView, type FilterOption } from '@/components/search/filters'
 import { MAX_PER_PAGE } from '@/api/http'
-import { isLowStock } from '@/api/products'
+import { isLowStock, type ProductQuery } from '@/api/products'
 import { useRecordDialog } from '@/composables/useRecordDialog'
 import { useToast } from '@/composables/useToast'
 import { errorMessage } from '@/utils/errors'
@@ -121,19 +121,48 @@ const stock = computed(() => filters.value.filter((id): id is 'low' | 'out' => i
 // A new search, filter or view starts again from page 1
 watch([searchQuery, categoryId, supplierId, filters, perPage, view, sort], () => (page.value = 1))
 
-// Cards show every match (up to the API maximum of 50); the list shows one page
-function load() {
-  return products.fetchPage({
+function query(): ProductQuery {
+  return {
     search: searchQuery.value,
     categoryId: categoryId.value ?? undefined,
     supplierId: supplierId.value ?? undefined,
     stock: stock.value,
     status: status.value,
     sort: sort.value ?? undefined,
-    page: view.value === 'cards' ? 1 : page.value,
-    perPage: view.value === 'cards' ? MAX_PER_PAGE : perPage.value,
-  })
+  }
 }
+
+// Cards load every match: the first 50 at once, then the next pages in order in the background
+// (at most 20 pages, so the browser stays fast). The list shows one page with page buttons.
+const MAX_CARD_PAGES = 20
+let cardsRun = 0
+
+async function loadRest() {
+  const run = ++cardsRun
+  while (run === cardsRun && view.value === 'cards' && products.hasMore && products.page.page < MAX_CARD_PAGES) {
+    const before = products.page.page
+    await products.loadMore(query())
+    if (products.page.page === before) return // failed or replaced by a newer search
+  }
+}
+
+async function load() {
+  cardsRun++
+  const cards = view.value === 'cards'
+  await products.fetchPage({
+    ...query(),
+    page: cards ? 1 : page.value,
+    perPage: cards ? MAX_PER_PAGE : perPage.value,
+  })
+  if (cards) await loadRest()
+}
+
+const cardsNote = computed(() => {
+  if (view.value !== 'cards' || products.loading || products.error) return null
+  if (products.moreError) return 'error'
+  if (!products.hasMore) return null
+  return products.page.page >= MAX_CARD_PAGES ? 'limit' : 'loading'
+})
 watch([searchQuery, categoryId, supplierId, filters, page, perPage, view, sort], load, { immediate: true })
 
 // Ticks are for the rows on screen: a new search, filter or page starts with none
@@ -272,7 +301,7 @@ function onRecord({ product, type }: { product: Product; type: 'IN' | 'OUT' }) {
       v-else-if="view === 'cards'"
       :groups="groups"
       :grouped="groupOption !== null"
-      :group-noun="groupOption ? `${groupOption.label}s` : ''"
+      :group-noun="groupOption?.plural ?? groupOption?.label ?? ''"
       :category-name="catalog.categoryName"
       :supplier-name="catalog.supplierName"
       :class="{ dim: products.loading }"
@@ -298,6 +327,19 @@ function onRecord({ product, type }: { product: Product; type: 'IN' | 'OUT' }) {
         noun="products"
       />
     </template>
+    <p v-if="cardsNote" class="muted cards-note" :role="cardsNote === 'error' ? 'alert' : 'status'">
+      <template v-if="cardsNote === 'loading'">
+        Loading more products… {{ products.page.items.length }} of {{ products.page.total }}
+      </template>
+      <template v-else-if="cardsNote === 'limit'">
+        Showing {{ products.page.items.length }} of {{ products.page.total }} products. Use search or filters to find
+        the rest.
+      </template>
+      <template v-else>
+        Couldn't load all products ({{ products.page.items.length }} of {{ products.page.total }}).
+        <button type="button" class="btn-link" @click="loadRest">Try again</button>
+      </template>
+    </p>
   </div>
 
   <ConfirmDialog
@@ -313,6 +355,11 @@ function onRecord({ product, type }: { product: Product; type: 'IN' | 'OUT' }) {
 </template>
 
 <style scoped>
+.cards-note {
+  margin-top: 16px;
+  text-align: center;
+}
+
 .buttons {
   display: flex;
   gap: 8px;
