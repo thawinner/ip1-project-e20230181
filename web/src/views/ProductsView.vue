@@ -301,7 +301,7 @@ function onRecord({ product, type }: { product: Product; type: 'IN' | 'OUT' }) {
       v-else-if="view === 'cards'"
       :groups="groups"
       :grouped="groupOption !== null"
-      :group-noun="groupOption ? `${groupOption.label}s` : ''"
+      :group-noun="groupOption?.plural ?? groupOption?.label ?? ''"
       :category-name="catalog.categoryName"
       :supplier-name="catalog.supplierName"
       :class="{ dim: products.loading }"
