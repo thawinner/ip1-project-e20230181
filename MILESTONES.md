@@ -54,7 +54,7 @@ A component keeps what only it uses and can throw away: the text typed in a form
 TODO
 
 ## M2 Backend API (week 7)
-- [ ] API contract (`docs/api-contract.md`) and ERD in `docs/`
+- [x] API contract (`docs/api-contract.md`) and ERD in `docs/`
   - [x] Each resource and its fields, with types and rules (lengths, ranges, required or optional)
   - [x] One table row per endpoint: method, path, body, success status, error statuses
   - [x] Which routes need a login and which role (login is added in week 8)

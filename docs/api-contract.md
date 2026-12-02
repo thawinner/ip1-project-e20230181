@@ -2,8 +2,9 @@
 
 Base URL: `http://localhost:3000` (the web app reads it from `VITE_API_URL`). All bodies are JSON. Dates are
 ISO 8601 in UTC (`2026-10-01T08:00:00.000Z`); a day or month in a query (`since=2026-11-24`, `month=2026-11`)
-means that day or month in Phnom Penh time (UTC+7). Text is trimmed by the server before it is checked; optional text
-left out is saved as `""`. Fields not listed for a body are refused with 400. Fields "set by the server" are
+means that day or month in Phnom Penh time (UTC+7). Text is trimmed by the server before it is checked. Optional
+text left out is saved as `""` on a category, supplier or user, and as `null` on a movement (`invoiceNo`, `note`,
+`rejectReason`) and for `imageUrl`. Fields not listed for a body are refused with 400. Fields "set by the server" are
 never accepted in a body.
 
 Errors use one shape everywhere:
@@ -42,13 +43,14 @@ at most 10,000", "Target level must be higher than the reorder level", "SKU alre
 instead" (409).
 
 **User**: `id` (int), `fullName` (1–60 chars), `username` (3–20 lowercase letters or numbers; lower-cased first;
-unique), `phone` (9 or 10 digits starting with 0, spaces removed), `role` (`STAFF` | `MANAGER`, set by the
+unique), `phone` (9 or 10 digits starting with 0, spaces removed; unique), `role` (`STAFF` | `MANAGER`, set by the
 server: new accounts are `STAFF`), `isActive` (boolean, set by the server), `mustChangePassword` (boolean, set
 by the server: true after create or reset), `createdAt` (ISO 8601). `password` is accepted only in a body (8+
 chars with a letter and a number) and saved as a bcrypt `passwordHash`, which is never sent back.
 Messages: "Full name is required", "Full name can have at most 60 characters", "Username must be 3–20 lowercase
 letters or numbers", "Phone must be 9 or 10 digits and start with 0", "Password must have 8 or more characters,
-with a letter and a number", "This username is already taken" (409), "You cannot deactivate your own account".
+with a letter and a number", "This username is already taken" (409), "This phone number is already used" (409),
+"You cannot deactivate your own account".
 
 **StockMovement**: `id` (int), `productId` (int, existing active product), `userId` (int, set by the server: who
 recorded it), `type` (`IN` | `OUT`; `ADJUST` only from the adjust endpoint), `reason` (`IN`: `PURCHASE` |
@@ -57,9 +59,11 @@ recorded it), `type` (`IN` | `OUT`; `ADJUST` only from the adjust endpoint), `re
 server), `unitCost` (set by the server: the product's `costPrice` at that moment; not sent to staff), `status`
 (`APPLIED` | `PENDING` | `REJECTED`, set by the server), `supplierId` (int, required for `PURCHASE`, otherwise
 null), `invoiceNo` (≤ 30 chars, `PURCHASE` only, optional), `note` (≤ 200 chars; required for `DAMAGED`,
-`EXPIRED`, `RETURN_TO_SUPPLIER` and `ADJUST`), `reviewedById` (int or null, set by the server), `rejectReason`
-(≤ 200 chars, required when rejecting), `createdAt` (ISO 8601). Never edited or deleted; mistakes are fixed with
-an adjustment. The body sends `quantity` (int 1–10,000) when recording, or `counted` (int 0–10,000) when adjusting.
+`EXPIRED`, `RETURN_TO_SUPPLIER` and `ADJUST`), `reviewedById` (int or null, set by the server), `reviewedAt`
+(ISO 8601 or null, set by the server when it is approved or rejected), `rejectReason` (≤ 200 chars, required when
+rejecting), `createdAt` (ISO 8601, when it was recorded). Never edited or deleted; mistakes are fixed with
+an adjustment. The stock changes at `reviewedAt` for an approved write-off and at `createdAt` for everything else;
+stock history and reports use that time. The body sends `quantity` (int 1–10,000) when recording, or `counted` (int 0–10,000) when adjusting.
 Status: a storekeeper's write-off (`DAMAGED`, `EXPIRED`, `RETURN_TO_SUPPLIER`) is `PENDING` and does not change
 the stock until a manager approves it (stock is checked again) or rejects it (with a reason). Everything else,
 including a manager's own write-offs, is `APPLIED` at once. Only a `PENDING` movement can be approved or rejected.
@@ -118,7 +122,8 @@ low-stock counts need, and no money, so it is the same for staff and managers.
 `GET /movements` query (all optional): `productId`, `userId`, `type`, `status`, `reason` (each can list several
 values with commas, for example `status=PENDING,REJECTED`), `since` (a day, `2026-10-12`: on or after it),
 `search` (product name or SKU, invoice number, note, user's or supplier's name, ignoring case), `sort` (`date` |
-`product` | `type` | `reason` | `quantity` | `user` | `value` | `status`, default `date`), `dir` (default `desc`),
+`product` | `type` | `reason` | `quantity` | `user` | `value` | `status`, default `date`; `date` = when the stock
+changed), `dir` (default `desc`),
 `page`, `perPage` (as for products). It answers `{ items, total, page, perPage, appliedValue }`, where
 `appliedValue` is the value (`change × unitCost`) of the `APPLIED` movements in the whole result.
 For staff: without `productId` only their own movements; with `productId` all movements of that product but
@@ -142,8 +147,8 @@ There is no PUT, PATCH or DELETE on `/movements/:id`: a movement is never edited
 | --- | --- | --- | --- | --- | --- |
 | GET | `/users` | | 200 User[] sorted by `fullName` | | Manager |
 | GET | `/users/:id` | | 200 User | 400, 404 | Manager |
-| POST | `/users` | fullName, username, phone, password | 201 User (`STAFF`, active, `mustChangePassword` true) | 400 invalid or unknown field, 409 username already taken | Manager |
-| PATCH | `/users/:id` | fullName?, username?, phone? | 200 User | 400, 404, 409 username already taken | Manager |
+| POST | `/users` | fullName, username, phone, password | 201 User (`STAFF`, active, `mustChangePassword` true) | 400 invalid or unknown field, 409 username already taken or phone already used | Manager |
+| PATCH | `/users/:id` | fullName?, username?, phone? | 200 User | 400, 404, 409 username already taken or phone already used | Manager |
 | PATCH | `/users/:id/deactivate` | | 200 User with `isActive` false | 400 own account, 404 | Manager |
 | PATCH | `/users/:id/activate` | | 200 User with `isActive` true | 404 | Manager |
 | PATCH | `/users/:id/password` | password | 200 User with `mustChangePassword` true | 400 weak password, 404 | Manager |
@@ -173,13 +178,14 @@ same", "Current password is wrong".
 
 Reorder: active products with `quantity <= reorderLevel`, `suggested = targetLevel − quantity`, `cost =
 suggested × costPrice`; products without a supplier are in a group with `supplier: null`.
-Monthly: only `APPLIED` movements in that month; values use each movement's `unitCost`; `categories` holds the
+Monthly: only `APPLIED` movements whose stock changed in that month; values use each movement's `unitCost`; `categories` holds the
 in, out and losses per category (and per product inside it); `topToShop` is the 5 products sent to the shop
 most; a month with no movements answers zeros and empty lists.
 
 ## Seed data
 
-`npx prisma db seed` fills the database from `web/db.json`, which it only reads. Ids stay the same. Each user's
+`npx prisma db seed` fills the database from `web/db.json`, which it only reads. Ids stay the same, and new rows
+continue after the highest id. `db.json` has no `reviewedAt`: a reviewed movement gets its `createdAt`. Each user's
 password from the `passwords` list is saved as a bcrypt `passwordHash` (the demo password is `shopstock1`).
 Dates in `db.json` have no time zone: they are read as Phnom Penh time and saved in UTC
 (`2026-09-01T08:00:00` → `2026-09-01T01:00:00.000Z`).
