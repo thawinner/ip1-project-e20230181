@@ -67,3 +67,24 @@ reason", "A note is required for this reason", "Choose the supplier who delivere
 at most 30 characters", "Note can have at most 200 characters", "Counted quantity must be a whole number from 0
 to 10,000", "No difference to adjust", "A note is required for an adjustment", "Please give a reason for
 rejecting", "This product is archived. Restore it first" (409), "This movement was already reviewed" (409).
+
+## Endpoints
+
+Auth: **Public** = no token needed; **Logged in** = any role; **Manager** = manager only. Every route that is not
+public answers 401 without a valid token, and a Manager route answers 403 to staff. These two are not repeated
+in the tables. An `:id` that is not a whole number answers 400.
+
+### Categories and suppliers
+
+| Method | Path | Body | Success | Errors | Auth |
+| --- | --- | --- | --- | --- | --- |
+| GET | `/categories` | | 200 Category[] sorted by `name` | | Logged in |
+| GET | `/categories/:id` | | 200 Category | 400, 404 | Logged in |
+| POST | `/categories` | name, description? | 201 Category | 400 invalid or unknown field, 409 name already used | Manager |
+| PATCH | `/categories/:id` | name?, description? | 200 Category | 400, 404, 409 name already used | Manager |
+| DELETE | `/categories/:id` | | 204 | 404, 409 products use it | Manager |
+| GET | `/suppliers` | | 200 Supplier[] sorted by `name` | | Logged in |
+| GET | `/suppliers/:id` | | 200 Supplier | 400, 404 | Logged in |
+| POST | `/suppliers` | name, phone?, email?, address? | 201 Supplier | 400 invalid or unknown field, 409 name already used | Manager |
+| PATCH | `/suppliers/:id` | name?, phone?, email?, address? | 200 Supplier | 400, 404, 409 name already used | Manager |
+| DELETE | `/suppliers/:id` | | 204 | 404, 409 products or deliveries use it | Manager |
