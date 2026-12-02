@@ -18,6 +18,7 @@ export interface FilterOption<T> extends FilterChoice {
 export interface GroupOption<T> {
   id: string
   label: string
+  plural?: string // for "Categories 1–4 of 5" when the groups are columns
   // Which group a row belongs to; `order` sorts the groups (else the title)
   key: (row: T) => { id: string | number; title: string; order?: string | number }
 }
