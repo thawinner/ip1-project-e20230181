@@ -56,8 +56,8 @@ TODO
 ## M2 Backend API (week 7)
 - [ ] API contract (`docs/api-contract.md`) and ERD in `docs/`
   - [x] Each resource and its fields, with types and rules (lengths, ranges, required or optional)
-  - [ ] One table row per endpoint: method, path, body, success status, error statuses
-  - [ ] Which routes need a login and which role (login is added in week 8)
+  - [x] One table row per endpoint: method, path, body, success status, error statuses
+  - [x] Which routes need a login and which role (login is added in week 8)
   - [ ] `db.json` from M1 has the same shape as the contract
 - [ ] NestJS API with one module per resource (controller, service, DTOs)
   - [ ] NestJS project created (`npx @nestjs/cli new api`)

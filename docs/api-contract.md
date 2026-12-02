@@ -11,7 +11,7 @@ Errors use one shape everywhere:
 wrong, so the form can show each message under its field. This differs from Nest's default (`message` as an
 array) because the web app already reads this shape.
 Status codes: 400 invalid body or query, 401 no or expired token, 403 role not allowed, 404 not found
-(also another storekeeper's movement), 409 clashes with saved data.
+(message "Not found"; also another storekeeper's movement), 409 clashes with saved data.
 
 ## Resources
 
@@ -108,3 +108,66 @@ default 10; above 50 is cut to 50). Filters combine. It answers a page: `{ items
 | PATCH | `/products/:id/archive` | | 200 Product with `isActive` false | 404 | Manager |
 | PATCH | `/products/:id/restore` | | 200 Product with `isActive` true | 404 | Manager |
 | DELETE | `/products/:id` | | 204 | 404, 409 has movements ("Archive it instead") | Manager |
+
+### Stock movements
+
+`GET /movements` query (all optional): `productId`, `userId`, `type`, `status`, `reason` (each can list several
+values with commas, for example `status=PENDING,REJECTED`), `since` (a day, `2026-10-12`: on or after it),
+`search` (product name or SKU, invoice number, note, user's or supplier's name, ignoring case), `sort` (`date` |
+`product` | `type` | `reason` | `quantity` | `user` | `value` | `status`, default `date`), `dir` (default `desc`),
+`page`, `perPage` (as for products). It answers `{ items, total, page, perPage, appliedValue }`, where
+`appliedValue` is the value (`change × unitCost`) of the `APPLIED` movements in the whole result.
+For staff: without `productId` only their own movements; with `productId` all movements of that product but
+without `userId`; never `unitCost` or `appliedValue`; `sort=user` or `sort=value` answers 400.
+
+| Method | Path | Body | Success | Errors | Auth |
+| --- | --- | --- | --- | --- | --- |
+| GET | `/movements?productId=&userId=&type=&status=&reason=&since=&search=&sort=&dir=&page=&perPage=` | | 200 Page of StockMovement | 400 bad query value | Logged in |
+| GET | `/movements/:id` | | 200 StockMovement | 400, 404 (staff: also another user's movement) | Logged in |
+| POST | `/movements` | productId, type, reason, quantity, supplierId?, invoiceNo?, note? | 201 StockMovement (`APPLIED`, product quantity changes; or `PENDING`) | 400 invalid field, unknown product or not enough stock, 409 product archived | Logged in |
+| POST | `/products/:id/adjust` | counted, note | 201 StockMovement (`ADJUST`, `APPLIED`) | 400 invalid field or no difference, 404, 409 product archived | Manager |
+| PATCH | `/movements/:id/approve` | | 200 StockMovement (`APPLIED`, product quantity changes) | 400 not enough stock, 404, 409 already reviewed | Manager |
+| PATCH | `/movements/:id/reject` | rejectReason | 200 StockMovement (`REJECTED`) | 400 no reason, 404, 409 already reviewed | Manager |
+
+There is no PUT, PATCH or DELETE on `/movements/:id`: a movement is never edited or deleted.
+
+### Users
+
+| Method | Path | Body | Success | Errors | Auth |
+| --- | --- | --- | --- | --- | --- |
+| GET | `/users` | | 200 User[] sorted by `fullName` | | Manager |
+| GET | `/users/:id` | | 200 User | 400, 404 | Manager |
+| POST | `/users` | fullName, username, phone, password | 201 User (`STAFF`, active, `mustChangePassword` true) | 400 invalid or unknown field, 409 username already taken | Manager |
+| PATCH | `/users/:id` | fullName?, username?, phone? | 200 User | 400, 404, 409 username already taken | Manager |
+| PATCH | `/users/:id/deactivate` | | 200 User with `isActive` false | 400 own account, 404 | Manager |
+| PATCH | `/users/:id/activate` | | 200 User with `isActive` true | 404 | Manager |
+| PATCH | `/users/:id/password` | password | 200 User with `mustChangePassword` true | 400 weak password, 404 | Manager |
+
+There is no public sign-up and no DELETE: a storekeeper who leaves is deactivated, so their movements keep their name.
+
+### Auth
+
+| Method | Path | Body | Success | Errors | Auth |
+| --- | --- | --- | --- | --- | --- |
+| POST | `/auth/login` | username, password | 200 `{ token, user }` (token valid 1 hour) | 400 missing field, 401 wrong username or password, 403 account deactivated | Public |
+| GET | `/auth/me` | | 200 User (the logged-in user) | | Logged in |
+| PATCH | `/auth/password` | current, next, confirm | 200 User with `mustChangePassword` false | 400 invalid field or current password wrong | Logged in |
+
+The token is sent as `Authorization: Bearer <token>`.
+Messages: "Invalid username or password" (401, the same for a wrong username or a wrong password), "This
+account is deactivated" (403), "Enter your current password", "Password must have 8 or more characters, with a
+letter and a number", "Choose a password different from the current one", "The two passwords are not the
+same", "Current password is wrong".
+
+### Reports
+
+| Method | Path | Body | Success | Errors | Auth |
+| --- | --- | --- | --- | --- | --- |
+| GET | `/reports/reorder` | | 200 groups by supplier: `{ supplier, lines: { product, suggested, cost }[], cost }[]` | | Manager |
+| GET | `/reports/monthly?month=2026-11` | | 200 `{ month, stockValue, stockIn, stockOut, losses, categories, topToShop, lossMoves }` | 400 month not `YYYY-MM` | Manager |
+
+Reorder: active products with `quantity <= reorderLevel`, `suggested = targetLevel − quantity`, `cost =
+suggested × costPrice`; products without a supplier are in a group with `supplier: null`.
+Monthly: only `APPLIED` movements in that month; values use each movement's `unitCost`; `categories` holds the
+in, out and losses per category (and per product inside it); `topToShop` is the 5 products sent to the shop
+most; a month with no movements answers zeros and empty lists.
