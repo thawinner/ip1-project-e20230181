@@ -88,3 +88,23 @@ in the tables. An `:id` that is not a whole number answers 400.
 | POST | `/suppliers` | name, phone?, email?, address? | 201 Supplier | 400 invalid or unknown field, 409 name already used | Manager |
 | PATCH | `/suppliers/:id` | name?, phone?, email?, address? | 200 Supplier | 400, 404, 409 name already used | Manager |
 | DELETE | `/suppliers/:id` | | 204 | 404, 409 products or deliveries use it | Manager |
+
+### Products
+
+`GET /products` query (all optional): `search` (part of the name or SKU, ignoring case), `categoryId`,
+`supplierId`, `stock` (`low`, `out` or `low,out`: low stock or out of stock), `status` (`active` | `archived` |
+`all`, default `active`), `sort` (`name` | `quantity` | `reorder` | `cost` | `value`, default `name`; `value` =
+`quantity × costPrice`), `dir` (`asc` | `desc`, default `asc`), `page` (int ≥ 1, default 1), `perPage` (int ≥ 1,
+default 10; above 50 is cut to 50). Filters combine. It answers a page: `{ items, total, page, perPage }`, where
+`total` counts all matching products. For staff, `status` is always `active`, `costPrice` is left out, and
+`sort=cost` or `sort=value` answers 400.
+
+| Method | Path | Body | Success | Errors | Auth |
+| --- | --- | --- | --- | --- | --- |
+| GET | `/products?search=&categoryId=&supplierId=&stock=&status=&sort=&dir=&page=&perPage=` | | 200 Page of Product | 400 bad query value (page below 1, unknown sort) | Logged in |
+| GET | `/products/:id` | | 200 Product (staff: no `costPrice`) | 400, 404 (staff: also archived) | Logged in |
+| POST | `/products` | sku, name, categoryId, supplierId?, unit, costPrice, reorderLevel, targetLevel | 201 Product with `quantity` 0, `isActive` true | 400 invalid or unknown field, 409 SKU already exists | Manager |
+| PATCH | `/products/:id` | any of the POST fields | 200 Product | 400, 404, 409 SKU already exists | Manager |
+| PATCH | `/products/:id/archive` | | 200 Product with `isActive` false | 404 | Manager |
+| PATCH | `/products/:id/restore` | | 200 Product with `isActive` true | 404 | Manager |
+| DELETE | `/products/:id` | | 204 | 404, 409 has movements ("Archive it instead") | Manager |
