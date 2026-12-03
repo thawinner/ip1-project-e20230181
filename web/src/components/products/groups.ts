@@ -24,7 +24,7 @@ export function productGroupBys(categories: Category[], suppliers: Supplier[]): 
       id: 'supplier',
       label: 'Supplier',
       plural: 'Suppliers',
-      key: (p) => ({ id: p.supplierId ?? 0, title: supplierName(p.supplierId), order: p.supplierId ? supplierName(p.supplierId) : '~' }),
+      key: (p) => ({ id: p.preferredSupplierId ?? 0, title: supplierName(p.preferredSupplierId), order: p.preferredSupplierId ? supplierName(p.preferredSupplierId) : '~' }),
     },
     {
       id: 'unit',

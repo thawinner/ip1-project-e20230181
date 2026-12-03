@@ -29,7 +29,7 @@ export async function getReorderList(): Promise<ReorderGroup[]> {
 
   const groups = [...suppliers, null].map((supplier) => {
     const lines = low
-      .filter((p) => p.supplierId === (supplier?.id ?? null))
+      .filter((p) => p.preferredSupplierId === (supplier?.id ?? null))
       .map((product) => {
         const suggested = Math.max(product.targetLevel - product.quantity, 0)
         return { product, suggested, cost: suggested * product.costPrice }
@@ -68,16 +68,16 @@ export interface MonthlyReport {
   slowMoving: { product: Product; value: number }[] // nothing sent to the shop in 30 days
 }
 
-// Losses are applied write-offs and stock found missing at a count (a negative adjustment)
-const isLoss = (m: StockMovement) =>
-  m.status === 'APPLIED' && ((m.reason !== null && isWriteOff(m.reason)) || (m.type === 'ADJUST' && m.change < 0))
+// Losses are approved write-offs and stock found missing at a count (a negative adjustment); the ledger
+// holds only real changes, so a pending or rejected write-off is not in it
+const isLoss = (m: StockMovement) => (m.reason !== null && isWriteOff(m.reason)) || (m.type === 'ADJUST' && m.change < 0)
 const lossValue = (m: StockMovement) => Math.abs(m.change) * m.unitCost
 
 export async function getMonthlyReport(month: string): Promise<MonthlyReport> {
   const [products, categories, all] = await Promise.all([
     listAllProducts(),
     listCategories(),
-    http.get<StockMovement[]>('/movements', { status: 'APPLIED', _sort: 'createdAt', _order: 'desc' }),
+    http.get<StockMovement[]>('/movements', { _sort: 'createdAt', _order: 'desc' }),
   ])
   const moves = all.filter((m) => m.createdAt.startsWith(month))
   const productOf = (m: StockMovement) => products.find((p) => p.id === m.productId)

@@ -196,10 +196,10 @@ router.beforeEach((to) => {
 router.afterEach((to) => {
   document.title = `ShopStock · ${accessDenied.value ? 'Access error' : (to.meta.title ?? 'Inventory')}`
   const auth = useAuthStore()
-  const id = Number(to.params.id)
-  if ((to.name === 'product' || to.name === 'move') && Number.isInteger(id) && auth.user) {
-    rememberVisit({ kind: to.name, id, userId: auth.user.id })
-  }
+  const id = String(to.params.id ?? '')
+  const product = to.name === 'product' && /^\d+$/.test(id)
+  const move = to.name === 'move' && /^w?\d+$/.test(id)
+  if ((product || move) && auth.user) rememberVisit({ kind: product ? 'product' : 'move', id, userId: auth.user.id })
 })
 
 export default router

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { statusLabel } from '@/utils/format'
-import type { MovementStatus } from '@/types'
+import type { MoveStatus } from '@/types'
 
-defineProps<{ status: MovementStatus }>()
+defineProps<{ status: MoveStatus }>()
 
-const KIND: Record<MovementStatus, string> = { APPLIED: 'ok', PENDING: 'warn', REJECTED: 'danger' }
+const KIND: Record<MoveStatus, string> = { APPLIED: 'ok', PENDING: 'warn', REJECTED: 'danger' }
 </script>
 
 <template>

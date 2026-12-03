@@ -24,7 +24,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useCatalogStore } from '@/stores/catalog'
 import { useMovementStore } from '@/stores/movements'
 import { useProductStore } from '@/stores/products'
-import { WRITE_OFF_REASONS, type MovementStatus, type MovementType, type Reason } from '@/types'
+import { WRITE_OFF_REASONS, type MoveStatus, type MovementType, type Reason } from '@/types'
 import { formatDateTime, reasonLabel, statusLabel, todayKey } from '@/utils/format'
 import { downloadFile, toCsv } from '@/utils/csv'
 import { errorMessage } from '@/utils/errors'
@@ -51,7 +51,7 @@ if (scope.value === 'mine') document.title = 'ShopStock · My moves'
 
 // The ids below are only for the menu; the page turns them into a query for the API (`query()`)
 const TYPE_IDS: Record<string, MovementType> = { in: 'IN', out: 'OUT', adjust: 'ADJUST' }
-const STATUS_IDS: Record<string, MovementStatus> = { pending: 'PENDING', applied: 'APPLIED', rejected: 'REJECTED' }
+const STATUS_IDS: Record<string, MoveStatus> = { pending: 'PENDING', applied: 'APPLIED', rejected: 'REJECTED' }
 const REASON_IDS: Record<string, readonly Reason[]> = {
   delivery: ['PURCHASE'],
   toshop: ['TO_SHOP'],
@@ -232,7 +232,7 @@ const groups = computed(() => groupRows(rows.value, groupOption.value))
 
 // The move page pages through these rows, in the order shown
 const lastMoves = useLastMoves()
-watch(groups, (list) => (lastMoves.ids.value = list.flatMap((g) => g.rows.map((r) => r.movement.id))), {
+watch(groups, (list) => (lastMoves.ids.value = list.flatMap((g) => g.rows.map((r) => r.movement.key))), {
   immediate: true,
 })
 

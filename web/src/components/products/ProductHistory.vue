@@ -2,13 +2,13 @@
 import { computed } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
-import { formatTime, reasonLabel, signed, unitWord } from '@/utils/format'
-import type { Id, Product, StockMovement } from '@/types'
+import { formatTime, moveLink, reasonLabel, signed, unitWord } from '@/utils/format'
+import type { Id, Product, Move } from '@/types'
 
 // Manager: every move of this product as a log, newest first, one heading per day
 const props = defineProps<{
   product: Product
-  movements: StockMovement[] // newest first
+  movements: Move[] // newest first
   userName: (id: Id) => string
   supplierName: (id: Id | null) => string
 }>()
@@ -24,11 +24,11 @@ const initials = (name: string) =>
 const dayOf = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
-const what = (m: StockMovement) =>
+const what = (m: Move) =>
   m.type === 'ADJUST' ? 'Adjusted after a count' : `${m.type === 'IN' ? 'Received' : 'Sent out'} · ${reasonLabel(m)}`
 
 const days = computed(() => {
-  const list: { day: string; moves: StockMovement[] }[] = []
+  const list: { day: string; moves: Move[] }[] = []
   for (const m of props.movements) {
     const day = dayOf(m.createdAt)
     const last = list[list.length - 1]
@@ -47,7 +47,7 @@ const days = computed(() => {
     <template v-for="d in days" :key="d.day">
       <p class="day">{{ d.day }}</p>
       <ol>
-        <li v-for="m in d.moves" :key="m.id">
+        <li v-for="m in d.moves" :key="m.key">
           <span class="avatar" aria-hidden="true">{{ initials(userName(m.userId)) }}</span>
           <div>
             <p class="who">
@@ -55,7 +55,7 @@ const days = computed(() => {
               <time class="muted" :datetime="m.createdAt">{{ formatTime(m.createdAt) }}</time>
               <StatusBadge v-if="m.status !== 'APPLIED'" :status="m.status" />
             </p>
-            <RouterLink :to="`/moves/${m.id}`">{{ what(m) }}</RouterLink>
+            <RouterLink :to="moveLink(m)">{{ what(m) }}</RouterLink>
             <ul class="track">
               <li>
                 <b>{{ signed(m.change) }}</b> {{ unitWord(m.change, product.unit) }}

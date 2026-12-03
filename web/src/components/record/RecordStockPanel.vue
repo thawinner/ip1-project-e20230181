@@ -43,7 +43,7 @@ function applyDefaults() {
     reason.value = 'TO_SHOP'
   } else {
     reason.value = 'PURCHASE'
-    supplierId.value = props.lastDelivery?.supplierId ?? props.product?.supplierId ?? null
+    supplierId.value = props.lastDelivery?.supplierId ?? props.product?.preferredSupplierId ?? null
     invoiceNo.value = props.lastDelivery?.invoiceNo ?? ''
   }
 }
@@ -63,8 +63,8 @@ watch(
     if (old !== undefined) {
       type.value = props.initialType
       reset()
-    } else if (isPurchase.value && supplierId.value === null) {
-      supplierId.value = props.product?.supplierId ?? null
+    } else if (needsSupplier.value && supplierId.value === null) {
+      supplierId.value = props.product?.preferredSupplierId ?? null
     }
   },
 )
@@ -79,6 +79,12 @@ const supplierOptions = computed(() => [
 ])
 
 const isPurchase = computed(() => reason.value === 'PURCHASE')
+// A return names the supplier it goes back to
+const isReturn = computed(() => reason.value === 'RETURN_TO_SUPPLIER')
+const needsSupplier = computed(() => isPurchase.value || isReturn.value)
+watch(isReturn, (on) => {
+  if (on && supplierId.value === null) supplierId.value = props.product?.preferredSupplierId ?? null
+})
 const waits = computed(() => !props.isManager && isWriteOff(reason.value))
 const noteRequired = computed(() => isWriteOff(reason.value))
 
@@ -87,7 +93,7 @@ const input = computed<NewMovement>(() => ({
   type: type.value,
   reason: reason.value,
   quantity: quantity.value.trim() === '' ? Number.NaN : Number(quantity.value),
-  supplierId: isPurchase.value ? supplierId.value : null,
+  supplierId: needsSupplier.value ? supplierId.value : null,
   invoiceNo: isPurchase.value ? invoiceNo.value.trim() || null : null,
   note: note.value.trim() || null,
 }))
@@ -164,16 +170,17 @@ defineExpose({ reset, submit })
         :error="errors.quantity"
       />
 
+      <FormSelect
+        v-if="needsSupplier"
+        :id="ids.supplierId"
+        v-model="supplierId"
+        :label="isReturn ? 'Return to' : 'Supplier'"
+        required
+        :horizontal="embedded"
+        :options="supplierOptions"
+        :error="errors.supplierId"
+      />
       <template v-if="isPurchase">
-        <FormSelect
-          :id="ids.supplierId"
-          v-model="supplierId"
-          label="Supplier"
-          required
-          :horizontal="embedded"
-          :options="supplierOptions"
-          :error="errors.supplierId"
-        />
         <FormField
           :id="ids.invoiceNo"
           v-model="invoiceNo"

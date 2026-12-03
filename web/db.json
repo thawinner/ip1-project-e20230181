@@ -8,7 +8,8 @@
       "role": "MANAGER",
       "isActive": true,
       "mustChangePassword": false,
-      "createdAt": "2026-09-01T08:00:00"
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     },
     {
       "id": 2,
@@ -18,7 +19,8 @@
       "role": "STAFF",
       "isActive": true,
       "mustChangePassword": false,
-      "createdAt": "2026-09-01T08:30:00"
+      "createdAt": "2026-09-01T08:30:00",
+      "updatedAt": "2026-09-01T08:30:00"
     },
     {
       "id": 3,
@@ -28,7 +30,8 @@
       "role": "STAFF",
       "isActive": true,
       "mustChangePassword": false,
-      "createdAt": "2026-09-02T09:00:00"
+      "createdAt": "2026-09-02T09:00:00",
+      "updatedAt": "2026-09-02T09:00:00"
     },
     {
       "id": 4,
@@ -38,7 +41,8 @@
       "role": "STAFF",
       "isActive": true,
       "mustChangePassword": true,
-      "createdAt": "2026-11-07T10:00:00"
+      "createdAt": "2026-11-07T10:00:00",
+      "updatedAt": "2026-11-07T10:00:00"
     },
     {
       "id": 5,
@@ -48,34 +52,45 @@
       "role": "STAFF",
       "isActive": false,
       "mustChangePassword": false,
-      "createdAt": "2026-09-03T09:00:00"
+      "createdAt": "2026-09-03T09:00:00",
+      "updatedAt": "2026-09-03T09:00:00"
     }
   ],
   "categories": [
     {
       "id": 1,
       "name": "Drinks",
-      "description": "Soft drinks, water, juice and milk"
+      "description": "Soft drinks, water, juice and milk",
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     },
     {
       "id": 2,
       "name": "Groceries",
-      "description": "Rice, noodles, oil, sugar and sauces"
+      "description": "Rice, noodles, oil, sugar and sauces",
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     },
     {
       "id": 3,
       "name": "Household",
-      "description": "Cleaning and paper goods"
+      "description": "Cleaning and paper goods",
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     },
     {
       "id": 4,
       "name": "Personal care",
-      "description": "Soap, shampoo and toothpaste"
+      "description": "Soap, shampoo and toothpaste",
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     },
     {
       "id": 5,
       "name": "Snacks",
-      "description": "Chips, biscuits, crackers and sweets"
+      "description": "Chips, biscuits, crackers and sweets",
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     }
   ],
   "suppliers": [
@@ -84,21 +99,27 @@
       "name": "Phnom Penh Beverages",
       "phone": "023888111",
       "email": "sales@ppbev.com.kh",
-      "address": "St. 271, Phnom Penh"
+      "address": "St. 271, Phnom Penh",
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     },
     {
       "id": 2,
       "name": "Mekong Food Trading",
       "phone": "023777222",
       "email": "order@mekongfood.com.kh",
-      "address": "Russian Blvd, Phnom Penh"
+      "address": "Russian Blvd, Phnom Penh",
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     },
     {
       "id": 3,
       "name": "Angkor Home Supply",
       "phone": "012666333",
       "email": "",
-      "address": "St. 598, Phnom Penh"
+      "address": "St. 598, Phnom Penh",
+      "createdAt": "2026-09-01T08:00:00",
+      "updatedAt": "2026-09-01T08:00:00"
     }
   ],
   "products": [
@@ -107,1064 +128,1549 @@
       "sku": "DRK-0001",
       "name": "Coca-Cola 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 9.6,
       "quantity": 58,
       "reorderLevel": 20,
       "targetLevel": 60,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:00:00",
+      "updatedAt": "2026-11-08T08:45:00"
     },
     {
       "id": 2,
       "sku": "DRK-0002",
       "name": "Coca-Cola Zero 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 9.6,
       "quantity": 8,
       "reorderLevel": 30,
       "targetLevel": 72,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:01:00",
+      "updatedAt": "2026-11-08T08:20:00"
     },
     {
       "id": 3,
       "sku": "DRK-0003",
       "name": "Drinking water 500ml, pack of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "PACK",
-      "costPrice": 3.0,
+      "costPrice": 3,
       "quantity": 84,
       "reorderLevel": 40,
       "targetLevel": 120,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:02:00",
+      "updatedAt": "2026-10-08T14:00:00"
     },
     {
       "id": 4,
       "sku": "DRK-0004",
       "name": "Orange juice 1L, case of 12",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "CASE",
       "costPrice": 14.4,
       "quantity": 8,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:03:00",
+      "updatedAt": "2026-10-28T09:30:00"
     },
     {
       "id": 5,
       "sku": "DRK-0005",
       "name": "UHT milk 200ml, case of 48",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "CASE",
-      "costPrice": 18.0,
+      "costPrice": 18,
       "quantity": 18,
       "reorderLevel": 8,
       "targetLevel": 24,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:04:00",
+      "updatedAt": "2026-11-07T16:10:00"
     },
     {
       "id": 6,
       "sku": "GRC-0001",
       "name": "Fragrant rice 25kg",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BAG",
       "costPrice": 21.5,
       "quantity": 22,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:05:00",
+      "updatedAt": "2026-10-09T09:00:00"
     },
     {
       "id": 7,
       "sku": "GRC-0002",
       "name": "Instant noodles, box of 30",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
-      "costPrice": 6.0,
+      "costPrice": 6,
       "quantity": 52,
       "reorderLevel": 15,
       "targetLevel": 50,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:06:00",
+      "updatedAt": "2026-10-14T08:40:00"
     },
     {
       "id": 8,
       "sku": "GRC-0003",
       "name": "Cooking oil 1L, case of 12",
       "categoryId": 2,
-      "supplierId": null,
+      "supplierIds": [],
+      "preferredSupplierId": null,
       "unit": "CASE",
       "costPrice": 16.8,
       "quantity": 6,
       "reorderLevel": 6,
       "targetLevel": 20,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:07:00",
+      "updatedAt": "2026-10-23T10:00:00"
     },
     {
       "id": 9,
       "sku": "GRC-0004",
       "name": "White sugar 1kg, bag of 20",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BAG",
-      "costPrice": 15.0,
+      "costPrice": 15,
       "quantity": 9,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:08:00",
+      "updatedAt": "2026-11-06T09:00:00"
     },
     {
       "id": 10,
       "sku": "GRC-0005",
       "name": "Soy sauce 700ml, box of 12",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
-      "costPrice": 9.0,
+      "costPrice": 9,
       "quantity": 17,
       "reorderLevel": 6,
       "targetLevel": 18,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:09:00",
+      "updatedAt": "2026-10-20T17:00:00"
     },
     {
       "id": 11,
       "sku": "HSE-0001",
       "name": "Toilet paper, pack of 10",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "PACK",
       "costPrice": 2.8,
       "quantity": 30,
       "reorderLevel": 20,
       "targetLevel": 60,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:10:00",
+      "updatedAt": "2026-11-08T09:10:00"
     },
     {
       "id": 12,
       "sku": "HSE-0002",
       "name": "Dish soap 750ml, box of 12",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 10.2,
       "quantity": 10,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:11:00",
+      "updatedAt": "2026-10-25T15:00:00"
     },
     {
       "id": 13,
       "sku": "HSE-0003",
       "name": "Bleach 1L, box of 12",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 8.4,
       "quantity": 1,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:12:00",
+      "updatedAt": "2026-11-05T10:00:00"
     },
     {
       "id": 14,
       "sku": "PRS-0001",
       "name": "Bar soap, box of 48",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
-      "costPrice": 12.0,
+      "costPrice": 12,
       "quantity": 6,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:13:00",
+      "updatedAt": "2026-11-07T15:30:00"
     },
     {
       "id": 15,
       "sku": "PRS-0002",
       "name": "Shampoo 400ml, box of 12",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 22.8,
       "quantity": 6,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:14:00",
+      "updatedAt": "2026-11-02T11:00:00"
     },
     {
       "id": 16,
       "sku": "PRS-0003",
       "name": "Toothpaste 150g, box of 36",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 19.8,
       "quantity": 6,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:15:00",
+      "updatedAt": "2026-10-01T08:15:00"
     },
     {
       "id": 17,
       "sku": "DRK-0006",
       "name": "Pepsi 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 9.2,
       "quantity": 34,
       "reorderLevel": 20,
       "targetLevel": 60,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:16:00",
+      "updatedAt": "2026-10-01T08:16:00"
     },
     {
       "id": 18,
       "sku": "DRK-0007",
       "name": "Sprite 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 9.4,
       "quantity": 26,
       "reorderLevel": 15,
       "targetLevel": 48,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:17:00",
+      "updatedAt": "2026-10-01T08:17:00"
     },
     {
       "id": 19,
       "sku": "DRK-0008",
       "name": "Fanta orange 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 9.4,
       "quantity": 12,
       "reorderLevel": 15,
       "targetLevel": 48,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:18:00",
+      "updatedAt": "2026-10-01T08:18:00"
     },
     {
       "id": 20,
       "sku": "DRK-0009",
       "name": "Red Bull 250ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 13.2,
       "quantity": 40,
       "reorderLevel": 20,
       "targetLevel": 60,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:19:00",
+      "updatedAt": "2026-10-01T08:19:00"
     },
     {
       "id": 21,
       "sku": "DRK-0010",
       "name": "Iced coffee can 240ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 11.5,
       "quantity": 0,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:20:00",
+      "updatedAt": "2026-10-01T08:20:00"
     },
     {
       "id": 22,
       "sku": "DRK-0011",
       "name": "Drinking water 1.5L, pack of 6",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "PACK",
       "costPrice": 1.6,
       "quantity": 95,
       "reorderLevel": 40,
       "targetLevel": 120,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:21:00",
+      "updatedAt": "2026-10-01T08:21:00"
     },
     {
       "id": 23,
       "sku": "DRK-0012",
       "name": "Soy milk 250ml, case of 24",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "CASE",
       "costPrice": 8.4,
       "quantity": 20,
       "reorderLevel": 8,
       "targetLevel": 24,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:22:00",
+      "updatedAt": "2026-10-01T08:22:00"
     },
     {
       "id": 24,
       "sku": "DRK-0013",
       "name": "Green tea 500ml, case of 24",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "CASE",
       "costPrice": 10.8,
       "quantity": 7,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:23:00",
+      "updatedAt": "2026-10-01T08:23:00"
     },
     {
       "id": 25,
       "sku": "DRK-0014",
       "name": "Sports drink 500ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
-      "costPrice": 12.0,
+      "costPrice": 12,
       "quantity": 18,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:24:00",
+      "updatedAt": "2026-10-01T08:24:00"
     },
     {
       "id": 26,
       "sku": "DRK-0015",
       "name": "Coffee 3-in-1, box of 50",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 5.5,
       "quantity": 25,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:25:00",
+      "updatedAt": "2026-10-01T08:25:00"
     },
     {
       "id": 27,
       "sku": "DRK-0016",
       "name": "Lemon soda 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
-      "costPrice": 9.0,
+      "costPrice": 9,
       "quantity": 0,
       "reorderLevel": 10,
       "targetLevel": 24,
       "isActive": false,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:26:00",
+      "updatedAt": "2026-10-01T08:26:00"
     },
     {
       "id": 28,
       "sku": "GRC-0006",
       "name": "Jasmine rice 5kg",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BAG",
       "costPrice": 6.2,
       "quantity": 38,
       "reorderLevel": 15,
       "targetLevel": 45,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:27:00",
+      "updatedAt": "2026-10-01T08:27:00"
     },
     {
       "id": 29,
       "sku": "GRC-0007",
       "name": "Fish sauce 700ml, box of 12",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 10.5,
       "quantity": 14,
       "reorderLevel": 6,
       "targetLevel": 18,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:28:00",
+      "updatedAt": "2026-10-01T08:28:00"
     },
     {
       "id": 30,
       "sku": "GRC-0008",
       "name": "Oyster sauce 500g, box of 12",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 12.6,
       "quantity": 4,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:29:00",
+      "updatedAt": "2026-10-01T08:29:00"
     },
     {
       "id": 31,
       "sku": "GRC-0009",
       "name": "Canned sardines 155g, box of 50",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
-      "costPrice": 22.0,
+      "costPrice": 22,
       "quantity": 9,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:30:00",
+      "updatedAt": "2026-10-01T08:30:00"
     },
     {
       "id": 32,
       "sku": "GRC-0010",
       "name": "Canned tuna 185g, box of 48",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 38.4,
       "quantity": 5,
       "reorderLevel": 3,
       "targetLevel": 10,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:31:00",
+      "updatedAt": "2026-10-01T08:31:00"
     },
     {
       "id": 33,
       "sku": "GRC-0011",
       "name": "Salt 500g, bag of 20",
       "categoryId": 2,
-      "supplierId": null,
+      "supplierIds": [],
+      "preferredSupplierId": null,
       "unit": "BAG",
-      "costPrice": 4.0,
+      "costPrice": 4,
       "quantity": 11,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:32:00",
+      "updatedAt": "2026-10-01T08:32:00"
     },
     {
       "id": 34,
       "sku": "GRC-0012",
       "name": "Rice noodles 400g, box of 30",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 13.5,
       "quantity": 8,
       "reorderLevel": 6,
       "targetLevel": 18,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:33:00",
+      "updatedAt": "2026-10-01T08:33:00"
     },
     {
       "id": 35,
       "sku": "GRC-0013",
       "name": "Sweetened condensed milk, box of 48",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 33.6,
       "quantity": 3,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:34:00",
+      "updatedAt": "2026-10-01T08:34:00"
     },
     {
       "id": 36,
       "sku": "GRC-0014",
       "name": "Chili sauce 250ml, box of 24",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 9.6,
       "quantity": 16,
       "reorderLevel": 6,
       "targetLevel": 18,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:35:00",
+      "updatedAt": "2026-10-01T08:35:00"
     },
     {
       "id": 37,
       "sku": "GRC-0015",
       "name": "Wheat flour 1kg, bag of 10",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BAG",
       "costPrice": 7.5,
       "quantity": 0,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:36:00",
+      "updatedAt": "2026-10-01T08:36:00"
     },
     {
       "id": 38,
       "sku": "GRC-0016",
       "name": "Corn flakes 275g, box of 12",
       "categoryId": 2,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
-      "costPrice": 18.0,
+      "costPrice": 18,
       "quantity": 6,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:37:00",
+      "updatedAt": "2026-10-01T08:37:00"
     },
     {
       "id": 39,
       "sku": "HSE-0004",
       "name": "Laundry powder 900g, box of 12",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 15.6,
       "quantity": 9,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:38:00",
+      "updatedAt": "2026-10-01T08:38:00"
     },
     {
       "id": 40,
       "sku": "HSE-0005",
       "name": "Fabric softener 1L, box of 12",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 14.4,
       "quantity": 3,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:39:00",
+      "updatedAt": "2026-10-01T08:39:00"
     },
     {
       "id": 41,
       "sku": "HSE-0006",
       "name": "Floor cleaner 1L, box of 12",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 11.4,
       "quantity": 8,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:40:00",
+      "updatedAt": "2026-10-01T08:40:00"
     },
     {
       "id": 42,
       "sku": "HSE-0007",
       "name": "Garbage bags large, pack of 50",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "PACK",
       "costPrice": 2.5,
       "quantity": 42,
       "reorderLevel": 20,
       "targetLevel": 60,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:41:00",
+      "updatedAt": "2026-10-01T08:41:00"
     },
     {
       "id": 43,
       "sku": "HSE-0008",
       "name": "Paper towels, pack of 6",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "PACK",
       "costPrice": 3.2,
       "quantity": 18,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:42:00",
+      "updatedAt": "2026-10-01T08:42:00"
     },
     {
       "id": 44,
       "sku": "HSE-0009",
       "name": "Tissue box, pack of 5",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "PACK",
       "costPrice": 2.9,
       "quantity": 0,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:43:00",
+      "updatedAt": "2026-10-01T08:43:00"
     },
     {
       "id": 45,
       "sku": "HSE-0010",
       "name": "Glass cleaner 500ml, box of 12",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 10.8,
       "quantity": 6,
       "reorderLevel": 3,
       "targetLevel": 10,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:44:00",
+      "updatedAt": "2026-10-01T08:44:00"
     },
     {
       "id": 46,
       "sku": "HSE-0011",
       "name": "Mop with bucket",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "PIECE",
       "costPrice": 6.5,
       "quantity": 7,
       "reorderLevel": 3,
       "targetLevel": 10,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:45:00",
+      "updatedAt": "2026-10-01T08:45:00"
     },
     {
       "id": 47,
       "sku": "HSE-0012",
       "name": "Broom",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "PIECE",
       "costPrice": 2.4,
       "quantity": 12,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:46:00",
+      "updatedAt": "2026-10-01T08:46:00"
     },
     {
       "id": 48,
       "sku": "HSE-0013",
       "name": "Mosquito coils, box of 60",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
-      "costPrice": 9.0,
+      "costPrice": 9,
       "quantity": 4,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:47:00",
+      "updatedAt": "2026-10-01T08:47:00"
     },
     {
       "id": 49,
       "sku": "HSE-0014",
       "name": "Sponges, pack of 10",
       "categoryId": 3,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "PACK",
       "costPrice": 1.8,
       "quantity": 25,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:48:00",
+      "updatedAt": "2026-10-01T08:48:00"
     },
     {
       "id": 50,
       "sku": "PRS-0004",
       "name": "Shower gel 500ml, box of 12",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
-      "costPrice": 24.0,
+      "costPrice": 24,
       "quantity": 7,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:49:00",
+      "updatedAt": "2026-10-01T08:49:00"
     },
     {
       "id": 51,
       "sku": "PRS-0005",
       "name": "Conditioner 340ml, box of 12",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 21.6,
       "quantity": 2,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:50:00",
+      "updatedAt": "2026-10-01T08:50:00"
     },
     {
       "id": 52,
       "sku": "PRS-0006",
       "name": "Toothbrush, box of 48",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 14.4,
       "quantity": 10,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:51:00",
+      "updatedAt": "2026-10-01T08:51:00"
     },
     {
       "id": 53,
       "sku": "PRS-0007",
       "name": "Deodorant 50ml, box of 24",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 28.8,
       "quantity": 5,
       "reorderLevel": 3,
       "targetLevel": 10,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:52:00",
+      "updatedAt": "2026-10-01T08:52:00"
     },
     {
       "id": 54,
       "sku": "PRS-0008",
       "name": "Hand wash 250ml, box of 24",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 19.2,
       "quantity": 0,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:53:00",
+      "updatedAt": "2026-10-01T08:53:00"
     },
     {
       "id": 55,
       "sku": "PRS-0009",
       "name": "Baby diapers M, pack of 4",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "PACK",
-      "costPrice": 26.0,
+      "costPrice": 26,
       "quantity": 9,
       "reorderLevel": 5,
       "targetLevel": 15,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:54:00",
+      "updatedAt": "2026-10-01T08:54:00"
     },
     {
       "id": 56,
       "sku": "PRS-0010",
       "name": "Sanitary pads, box of 24",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
-      "costPrice": 21.0,
+      "costPrice": 21,
       "quantity": 6,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:55:00",
+      "updatedAt": "2026-10-01T08:55:00"
     },
     {
       "id": 57,
       "sku": "PRS-0011",
       "name": "Mouthwash 500ml, box of 12",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 27.6,
       "quantity": 3,
       "reorderLevel": 3,
       "targetLevel": 10,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:56:00",
+      "updatedAt": "2026-10-01T08:56:00"
     },
     {
       "id": 58,
       "sku": "PRS-0012",
       "name": "Body lotion 400ml, box of 12",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
-      "costPrice": 30.0,
+      "costPrice": 30,
       "quantity": 5,
       "reorderLevel": 3,
       "targetLevel": 10,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:57:00",
+      "updatedAt": "2026-10-01T08:57:00"
     },
     {
       "id": 59,
       "sku": "PRS-0013",
       "name": "Razors, box of 24",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 16.8,
       "quantity": 8,
       "reorderLevel": 3,
       "targetLevel": 10,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:58:00",
+      "updatedAt": "2026-10-01T08:58:00"
     },
     {
       "id": 60,
       "sku": "PRS-0014",
       "name": "Cotton buds, box of 48",
       "categoryId": 4,
-      "supplierId": 3,
+      "supplierIds": [
+        3
+      ],
+      "preferredSupplierId": 3,
       "unit": "BOX",
       "costPrice": 9.6,
       "quantity": 1,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": false,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T08:59:00",
+      "updatedAt": "2026-10-01T08:59:00"
     },
     {
       "id": 61,
       "sku": "SNK-0001",
       "name": "Potato chips 50g, box of 24",
       "categoryId": 5,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 7.2,
       "quantity": 30,
       "reorderLevel": 12,
       "targetLevel": 36,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:00:00",
+      "updatedAt": "2026-10-01T09:00:00"
     },
     {
       "id": 62,
       "sku": "SNK-0002",
       "name": "Cream biscuits 120g, box of 24",
       "categoryId": 5,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 8.6,
       "quantity": 14,
       "reorderLevel": 8,
       "targetLevel": 24,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:01:00",
+      "updatedAt": "2026-10-01T09:01:00"
     },
     {
       "id": 63,
       "sku": "SNK-0003",
       "name": "Shrimp crackers 60g, box of 30",
       "categoryId": 5,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
-      "costPrice": 6.0,
+      "costPrice": 6,
       "quantity": 5,
       "reorderLevel": 8,
       "targetLevel": 24,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:02:00",
+      "updatedAt": "2026-10-01T09:02:00"
     },
     {
       "id": 64,
       "sku": "SNK-0004",
       "name": "Chocolate wafers 40g, box of 48",
       "categoryId": 5,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 11.5,
       "quantity": 18,
       "reorderLevel": 8,
       "targetLevel": 24,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:03:00",
+      "updatedAt": "2026-10-01T09:03:00"
     },
     {
       "id": 65,
       "sku": "SNK-0005",
       "name": "Roasted peanuts 150g, box of 24",
       "categoryId": 5,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
-      "costPrice": 9.0,
+      "costPrice": 9,
       "quantity": 0,
       "reorderLevel": 6,
       "targetLevel": 18,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:04:00",
+      "updatedAt": "2026-10-01T09:04:00"
     },
     {
       "id": 66,
       "sku": "SNK-0006",
       "name": "Fruit candy 300g, box of 12",
       "categoryId": 5,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 7.8,
       "quantity": 9,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:05:00",
+      "updatedAt": "2026-10-01T09:05:00"
     },
     {
       "id": 67,
       "sku": "DRK-0017",
       "name": "7UP 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 9.2,
       "quantity": 28,
       "reorderLevel": 15,
       "targetLevel": 48,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:06:00",
+      "updatedAt": "2026-10-01T09:06:00"
     },
     {
       "id": 68,
       "sku": "DRK-0018",
       "name": "Mountain Dew 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 9.4,
       "quantity": 6,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:07:00",
+      "updatedAt": "2026-10-01T09:07:00"
     },
     {
       "id": 69,
       "sku": "DRK-0019",
       "name": "Tonic water 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 10.6,
       "quantity": 12,
       "reorderLevel": 6,
       "targetLevel": 18,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:08:00",
+      "updatedAt": "2026-10-01T09:08:00"
     },
     {
       "id": 70,
       "sku": "DRK-0020",
       "name": "Coconut water 330ml, case of 24",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
       "costPrice": 14.4,
       "quantity": 0,
       "reorderLevel": 8,
       "targetLevel": 24,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:09:00",
+      "updatedAt": "2026-10-01T09:09:00"
     },
     {
       "id": 71,
       "sku": "DRK-0021",
       "name": "Apple juice 1L, case of 12",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "CASE",
-      "costPrice": 15.0,
+      "costPrice": 15,
       "quantity": 9,
       "reorderLevel": 6,
       "targetLevel": 18,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:10:00",
+      "updatedAt": "2026-10-01T09:10:00"
     },
     {
       "id": 72,
       "sku": "DRK-0022",
       "name": "Chocolate milk 180ml, case of 48",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "CASE",
       "costPrice": 17.3,
       "quantity": 15,
       "reorderLevel": 8,
       "targetLevel": 24,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:11:00",
+      "updatedAt": "2026-10-01T09:11:00"
     },
     {
       "id": 73,
       "sku": "DRK-0023",
       "name": "Drinking yogurt 180ml, case of 48",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "CASE",
       "costPrice": 19.2,
       "quantity": 4,
       "reorderLevel": 6,
       "targetLevel": 18,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:12:00",
+      "updatedAt": "2026-10-01T09:12:00"
     },
     {
       "id": 74,
       "sku": "DRK-0024",
       "name": "Black tea bags, box of 100",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 3.8,
       "quantity": 22,
       "reorderLevel": 10,
       "targetLevel": 30,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:13:00",
+      "updatedAt": "2026-10-01T09:13:00"
     },
     {
       "id": 75,
       "sku": "DRK-0025",
       "name": "Instant coffee 200g, box of 12",
       "categoryId": 1,
-      "supplierId": 2,
+      "supplierIds": [
+        2
+      ],
+      "preferredSupplierId": 2,
       "unit": "BOX",
       "costPrice": 28.8,
       "quantity": 7,
       "reorderLevel": 4,
       "targetLevel": 12,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:14:00",
+      "updatedAt": "2026-10-01T09:14:00"
     },
     {
       "id": 76,
       "sku": "DRK-0026",
       "name": "Sparkling water 500ml, pack of 12",
       "categoryId": 1,
-      "supplierId": 1,
+      "supplierIds": [
+        1
+      ],
+      "preferredSupplierId": 1,
       "unit": "PACK",
       "costPrice": 4.5,
       "quantity": 36,
       "reorderLevel": 15,
       "targetLevel": 45,
       "isActive": true,
-      "imageUrl": null
+      "imageUrl": null,
+      "createdAt": "2026-10-01T09:15:00",
+      "updatedAt": "2026-10-01T09:15:00"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": 1,
+      "supplierId": 1,
+      "invoiceNo": "PPB-10231",
+      "receivedById": 2,
+      "receivedAt": "2026-10-06T08:30:00"
+    },
+    {
+      "id": 2,
+      "supplierId": 2,
+      "invoiceNo": "MFT-5588",
+      "receivedById": 2,
+      "receivedAt": "2026-10-14T08:40:00"
+    },
+    {
+      "id": 3,
+      "supplierId": 1,
+      "invoiceNo": "PPB-10377",
+      "receivedById": 2,
+      "receivedAt": "2026-11-08T08:45:00"
+    }
+  ],
+  "write-offs": [
+    {
+      "id": 1,
+      "productId": 5,
+      "reason": "EXPIRED",
+      "quantity": 2,
+      "note": "Best before 10 Oct",
+      "supplierId": null,
+      "status": "APPROVED",
+      "requestedById": 3,
+      "createdAt": "2026-10-12T16:00:00",
+      "reviewedById": 1,
+      "reviewedAt": "2026-10-12T16:00:00",
+      "rejectReason": null
+    },
+    {
+      "id": 2,
+      "productId": 12,
+      "reason": "DAMAGED",
+      "quantity": 1,
+      "note": "Box wet",
+      "supplierId": null,
+      "status": "REJECTED",
+      "requestedById": 2,
+      "createdAt": "2026-10-25T15:00:00",
+      "reviewedById": 1,
+      "reviewedAt": "2026-10-25T15:00:00",
+      "rejectReason": "Box is dry now, put it back on the shelf"
+    },
+    {
+      "id": 3,
+      "productId": 15,
+      "reason": "RETURN_TO_SUPPLIER",
+      "quantity": 2,
+      "note": "Wrong scent delivered",
+      "supplierId": 3,
+      "status": "APPROVED",
+      "requestedById": 2,
+      "createdAt": "2026-11-02T11:00:00",
+      "reviewedById": 1,
+      "reviewedAt": "2026-11-02T11:00:00",
+      "rejectReason": null
+    },
+    {
+      "id": 4,
+      "productId": 14,
+      "reason": "DAMAGED",
+      "quantity": 2,
+      "note": "Boxes crushed under rice bags",
+      "supplierId": null,
+      "status": "PENDING",
+      "requestedById": 2,
+      "createdAt": "2026-11-07T15:30:00",
+      "reviewedById": null,
+      "reviewedAt": null,
+      "rejectReason": null
+    },
+    {
+      "id": 5,
+      "productId": 5,
+      "reason": "EXPIRED",
+      "quantity": 3,
+      "note": "Best before 5 Nov",
+      "supplierId": null,
+      "status": "PENDING",
+      "requestedById": 3,
+      "createdAt": "2026-11-07T16:10:00",
+      "reviewedById": null,
+      "reviewedAt": null,
+      "rejectReason": null
+    },
+    {
+      "id": 6,
+      "productId": 11,
+      "reason": "DAMAGED",
+      "quantity": 2,
+      "note": "Torn packs, wet from the roof",
+      "supplierId": null,
+      "status": "PENDING",
+      "requestedById": 2,
+      "createdAt": "2026-11-08T09:10:00",
+      "reviewedById": null,
+      "reviewedAt": null,
+      "rejectReason": null
     }
   ],
   "movements": [
@@ -1177,12 +1683,9 @@
       "change": 50,
       "quantityAfter": 50,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:00:00"
     },
     {
@@ -1194,12 +1697,9 @@
       "change": 40,
       "quantityAfter": 40,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:01:00"
     },
     {
@@ -1210,13 +1710,10 @@
       "reason": null,
       "change": 90,
       "quantityAfter": 90,
-      "unitCost": 3.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 3,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:02:00"
     },
     {
@@ -1228,12 +1725,9 @@
       "change": 12,
       "quantityAfter": 12,
       "unitCost": 14.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:03:00"
     },
     {
@@ -1244,13 +1738,10 @@
       "reason": null,
       "change": 20,
       "quantityAfter": 20,
-      "unitCost": 18.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 18,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:04:00"
     },
     {
@@ -1262,12 +1753,9 @@
       "change": 28,
       "quantityAfter": 28,
       "unitCost": 21.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:05:00"
     },
     {
@@ -1278,13 +1766,10 @@
       "reason": null,
       "change": 40,
       "quantityAfter": 40,
-      "unitCost": 6.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 6,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:06:00"
     },
     {
@@ -1296,12 +1781,9 @@
       "change": 9,
       "quantityAfter": 9,
       "unitCost": 16.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:07:00"
     },
     {
@@ -1312,13 +1794,10 @@
       "reason": null,
       "change": 12,
       "quantityAfter": 12,
-      "unitCost": 15.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 15,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:08:00"
     },
     {
@@ -1329,13 +1808,10 @@
       "reason": null,
       "change": 18,
       "quantityAfter": 18,
-      "unitCost": 9.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 9,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:09:00"
     },
     {
@@ -1347,12 +1823,9 @@
       "change": 45,
       "quantityAfter": 45,
       "unitCost": 2.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:10:00"
     },
     {
@@ -1364,12 +1837,9 @@
       "change": 10,
       "quantityAfter": 10,
       "unitCost": 10.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:11:00"
     },
     {
@@ -1381,12 +1851,9 @@
       "change": 3,
       "quantityAfter": 3,
       "unitCost": 8.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:12:00"
     },
     {
@@ -1397,13 +1864,10 @@
       "reason": null,
       "change": 10,
       "quantityAfter": 10,
-      "unitCost": 12.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 12,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:13:00"
     },
     {
@@ -1415,12 +1879,9 @@
       "change": 8,
       "quantityAfter": 8,
       "unitCost": 22.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:14:00"
     },
     {
@@ -1432,12 +1893,9 @@
       "change": 6,
       "quantityAfter": 6,
       "unitCost": 19.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:15:00"
     },
     {
@@ -1449,12 +1907,9 @@
       "change": -12,
       "quantityAfter": 38,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-03T09:15:00"
     },
     {
@@ -1466,12 +1921,9 @@
       "change": -10,
       "quantityAfter": 30,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-03T09:20:00"
     },
     {
@@ -1482,13 +1934,10 @@
       "reason": "TO_SHOP",
       "change": -8,
       "quantityAfter": 32,
-      "unitCost": 6.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 6,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-04T10:00:00"
     },
     {
@@ -1500,12 +1949,9 @@
       "change": 24,
       "quantityAfter": 62,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": 1,
-      "invoiceNo": "PPB-10231",
+      "deliveryId": 1,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-06T08:30:00"
     },
     {
@@ -1516,13 +1962,10 @@
       "reason": "PURCHASE",
       "change": 30,
       "quantityAfter": 120,
-      "unitCost": 3.0,
-      "status": "APPLIED",
-      "supplierId": 1,
-      "invoiceNo": "PPB-10231",
+      "unitCost": 3,
+      "deliveryId": 1,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-06T08:35:00"
     },
     {
@@ -1533,13 +1976,10 @@
       "reason": "TO_SHOP",
       "change": -36,
       "quantityAfter": 84,
-      "unitCost": 3.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 3,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-08T14:00:00"
     },
     {
@@ -1551,12 +1991,9 @@
       "change": -6,
       "quantityAfter": 22,
       "unitCost": 21.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-09T09:00:00"
     },
     {
@@ -1568,29 +2005,23 @@
       "change": -15,
       "quantityAfter": 30,
       "unitCost": 2.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-10T11:00:00"
     },
     {
       "id": 25,
       "productId": 5,
-      "userId": 3,
+      "userId": 1,
       "type": "OUT",
       "reason": "EXPIRED",
       "change": -2,
       "quantityAfter": 18,
-      "unitCost": 18.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "Best before 10 Oct",
-      "reviewedById": 1,
-      "rejectReason": null,
+      "unitCost": 18,
+      "deliveryId": null,
+      "writeOffId": 1,
+      "note": null,
       "createdAt": "2026-10-12T16:00:00"
     },
     {
@@ -1601,13 +2032,10 @@
       "reason": "PURCHASE",
       "change": 20,
       "quantityAfter": 52,
-      "unitCost": 6.0,
-      "status": "APPLIED",
-      "supplierId": 2,
-      "invoiceNo": "MFT-5588",
+      "unitCost": 6,
+      "deliveryId": 2,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-14T08:40:00"
     },
     {
@@ -1618,13 +2046,10 @@
       "reason": "PURCHASE",
       "change": 5,
       "quantityAfter": 17,
-      "unitCost": 15.0,
-      "status": "APPLIED",
-      "supplierId": 2,
-      "invoiceNo": "MFT-5588",
+      "unitCost": 15,
+      "deliveryId": 2,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-14T08:45:00"
     },
     {
@@ -1636,12 +2061,9 @@
       "change": -16,
       "quantityAfter": 14,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-17T10:30:00"
     },
     {
@@ -1652,13 +2074,10 @@
       "reason": "TO_SHOP",
       "change": -4,
       "quantityAfter": 6,
-      "unitCost": 12.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 12,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-18T13:00:00"
     },
     {
@@ -1669,13 +2088,10 @@
       "reason": null,
       "change": -1,
       "quantityAfter": 17,
-      "unitCost": 9.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 9,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "Counted 17, one bottle missing",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-20T17:00:00"
     },
     {
@@ -1687,12 +2103,9 @@
       "change": 2,
       "quantityAfter": 64,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "Unsold after promotion",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-21T09:00:00"
     },
     {
@@ -1704,30 +2117,10 @@
       "change": -3,
       "quantityAfter": 6,
       "unitCost": 16.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-23T10:00:00"
-    },
-    {
-      "id": 33,
-      "productId": 12,
-      "userId": 2,
-      "type": "OUT",
-      "reason": "DAMAGED",
-      "change": -1,
-      "quantityAfter": 10,
-      "unitCost": 10.2,
-      "status": "REJECTED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "Box wet",
-      "reviewedById": 1,
-      "rejectReason": "Box is dry now, put it back on the shelf",
-      "createdAt": "2026-10-25T15:00:00"
     },
     {
       "id": 34,
@@ -1738,29 +2131,23 @@
       "change": -4,
       "quantityAfter": 8,
       "unitCost": 14.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-28T09:30:00"
     },
     {
       "id": 35,
       "productId": 15,
-      "userId": 2,
+      "userId": 1,
       "type": "OUT",
       "reason": "RETURN_TO_SUPPLIER",
       "change": -2,
       "quantityAfter": 6,
       "unitCost": 22.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "Wrong scent delivered",
-      "reviewedById": 1,
-      "rejectReason": null,
+      "deliveryId": null,
+      "writeOffId": 3,
+      "note": null,
       "createdAt": "2026-11-02T11:00:00"
     },
     {
@@ -1772,12 +2159,9 @@
       "change": -18,
       "quantityAfter": 46,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-11-04T09:00:00"
     },
     {
@@ -1789,12 +2173,9 @@
       "change": -2,
       "quantityAfter": 1,
       "unitCost": 8.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-11-05T10:00:00"
     },
     {
@@ -1805,48 +2186,11 @@
       "reason": "TO_SHOP",
       "change": -8,
       "quantityAfter": 9,
-      "unitCost": 15.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 15,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-11-06T09:00:00"
-    },
-    {
-      "id": 39,
-      "productId": 14,
-      "userId": 2,
-      "type": "OUT",
-      "reason": "DAMAGED",
-      "change": -2,
-      "quantityAfter": 6,
-      "unitCost": 12.0,
-      "status": "PENDING",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "Boxes crushed under rice bags",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-11-07T15:30:00"
-    },
-    {
-      "id": 40,
-      "productId": 5,
-      "userId": 3,
-      "type": "OUT",
-      "reason": "EXPIRED",
-      "change": -3,
-      "quantityAfter": 18,
-      "unitCost": 18.0,
-      "status": "PENDING",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "Best before 5 Nov",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-11-07T16:10:00"
     },
     {
       "id": 41,
@@ -1857,12 +2201,9 @@
       "change": -6,
       "quantityAfter": 8,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-11-08T08:20:00"
     },
     {
@@ -1874,30 +2215,10 @@
       "change": 12,
       "quantityAfter": 58,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": 1,
-      "invoiceNo": "PPB-10377",
+      "deliveryId": 3,
+      "writeOffId": null,
       "note": null,
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-11-08T08:45:00"
-    },
-    {
-      "id": 43,
-      "productId": 11,
-      "userId": 2,
-      "type": "OUT",
-      "reason": "DAMAGED",
-      "change": -2,
-      "quantityAfter": 30,
-      "unitCost": 2.8,
-      "status": "PENDING",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "Torn packs, wet from the roof",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-11-08T09:10:00"
     },
     {
       "id": 44,
@@ -1908,12 +2229,9 @@
       "change": 34,
       "quantityAfter": 34,
       "unitCost": 9.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:16:00"
     },
     {
@@ -1925,12 +2243,9 @@
       "change": 26,
       "quantityAfter": 26,
       "unitCost": 9.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:17:00"
     },
     {
@@ -1942,12 +2257,9 @@
       "change": 12,
       "quantityAfter": 12,
       "unitCost": 9.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:18:00"
     },
     {
@@ -1959,30 +2271,10 @@
       "change": 40,
       "quantityAfter": 40,
       "unitCost": 13.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:19:00"
-    },
-    {
-      "id": 48,
-      "productId": 21,
-      "userId": 1,
-      "type": "ADJUST",
-      "reason": null,
-      "change": 0,
-      "quantityAfter": 0,
-      "unitCost": 11.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-10-01T08:20:00"
     },
     {
       "id": 49,
@@ -1993,12 +2285,9 @@
       "change": 95,
       "quantityAfter": 95,
       "unitCost": 1.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:21:00"
     },
     {
@@ -2010,12 +2299,9 @@
       "change": 20,
       "quantityAfter": 20,
       "unitCost": 8.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:22:00"
     },
     {
@@ -2027,12 +2313,9 @@
       "change": 7,
       "quantityAfter": 7,
       "unitCost": 10.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:23:00"
     },
     {
@@ -2043,13 +2326,10 @@
       "reason": null,
       "change": 18,
       "quantityAfter": 18,
-      "unitCost": 12.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 12,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:24:00"
     },
     {
@@ -2061,30 +2341,10 @@
       "change": 25,
       "quantityAfter": 25,
       "unitCost": 5.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:25:00"
-    },
-    {
-      "id": 54,
-      "productId": 27,
-      "userId": 1,
-      "type": "ADJUST",
-      "reason": null,
-      "change": 0,
-      "quantityAfter": 0,
-      "unitCost": 9.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-10-01T08:26:00"
     },
     {
       "id": 55,
@@ -2095,12 +2355,9 @@
       "change": 38,
       "quantityAfter": 38,
       "unitCost": 6.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:27:00"
     },
     {
@@ -2112,12 +2369,9 @@
       "change": 14,
       "quantityAfter": 14,
       "unitCost": 10.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:28:00"
     },
     {
@@ -2129,12 +2383,9 @@
       "change": 4,
       "quantityAfter": 4,
       "unitCost": 12.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:29:00"
     },
     {
@@ -2145,13 +2396,10 @@
       "reason": null,
       "change": 9,
       "quantityAfter": 9,
-      "unitCost": 22.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 22,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:30:00"
     },
     {
@@ -2163,12 +2411,9 @@
       "change": 5,
       "quantityAfter": 5,
       "unitCost": 38.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:31:00"
     },
     {
@@ -2179,13 +2424,10 @@
       "reason": null,
       "change": 11,
       "quantityAfter": 11,
-      "unitCost": 4.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 4,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:32:00"
     },
     {
@@ -2197,12 +2439,9 @@
       "change": 8,
       "quantityAfter": 8,
       "unitCost": 13.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:33:00"
     },
     {
@@ -2214,12 +2453,9 @@
       "change": 3,
       "quantityAfter": 3,
       "unitCost": 33.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:34:00"
     },
     {
@@ -2231,30 +2467,10 @@
       "change": 16,
       "quantityAfter": 16,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:35:00"
-    },
-    {
-      "id": 64,
-      "productId": 37,
-      "userId": 1,
-      "type": "ADJUST",
-      "reason": null,
-      "change": 0,
-      "quantityAfter": 0,
-      "unitCost": 7.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-10-01T08:36:00"
     },
     {
       "id": 65,
@@ -2264,13 +2480,10 @@
       "reason": null,
       "change": 6,
       "quantityAfter": 6,
-      "unitCost": 18.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 18,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:37:00"
     },
     {
@@ -2282,12 +2495,9 @@
       "change": 9,
       "quantityAfter": 9,
       "unitCost": 15.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:38:00"
     },
     {
@@ -2299,12 +2509,9 @@
       "change": 3,
       "quantityAfter": 3,
       "unitCost": 14.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:39:00"
     },
     {
@@ -2316,12 +2523,9 @@
       "change": 8,
       "quantityAfter": 8,
       "unitCost": 11.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:40:00"
     },
     {
@@ -2333,12 +2537,9 @@
       "change": 42,
       "quantityAfter": 42,
       "unitCost": 2.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:41:00"
     },
     {
@@ -2350,30 +2551,10 @@
       "change": 18,
       "quantityAfter": 18,
       "unitCost": 3.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:42:00"
-    },
-    {
-      "id": 71,
-      "productId": 44,
-      "userId": 1,
-      "type": "ADJUST",
-      "reason": null,
-      "change": 0,
-      "quantityAfter": 0,
-      "unitCost": 2.9,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-10-01T08:43:00"
     },
     {
       "id": 72,
@@ -2384,12 +2565,9 @@
       "change": 6,
       "quantityAfter": 6,
       "unitCost": 10.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:44:00"
     },
     {
@@ -2401,12 +2579,9 @@
       "change": 7,
       "quantityAfter": 7,
       "unitCost": 6.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:45:00"
     },
     {
@@ -2418,12 +2593,9 @@
       "change": 12,
       "quantityAfter": 12,
       "unitCost": 2.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:46:00"
     },
     {
@@ -2434,13 +2606,10 @@
       "reason": null,
       "change": 4,
       "quantityAfter": 4,
-      "unitCost": 9.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 9,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:47:00"
     },
     {
@@ -2452,12 +2621,9 @@
       "change": 25,
       "quantityAfter": 25,
       "unitCost": 1.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:48:00"
     },
     {
@@ -2468,13 +2634,10 @@
       "reason": null,
       "change": 7,
       "quantityAfter": 7,
-      "unitCost": 24.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 24,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:49:00"
     },
     {
@@ -2486,12 +2649,9 @@
       "change": 2,
       "quantityAfter": 2,
       "unitCost": 21.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:50:00"
     },
     {
@@ -2503,12 +2663,9 @@
       "change": 10,
       "quantityAfter": 10,
       "unitCost": 14.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:51:00"
     },
     {
@@ -2520,30 +2677,10 @@
       "change": 5,
       "quantityAfter": 5,
       "unitCost": 28.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:52:00"
-    },
-    {
-      "id": 81,
-      "productId": 54,
-      "userId": 1,
-      "type": "ADJUST",
-      "reason": null,
-      "change": 0,
-      "quantityAfter": 0,
-      "unitCost": 19.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-10-01T08:53:00"
     },
     {
       "id": 82,
@@ -2553,13 +2690,10 @@
       "reason": null,
       "change": 9,
       "quantityAfter": 9,
-      "unitCost": 26.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 26,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:54:00"
     },
     {
@@ -2570,13 +2704,10 @@
       "reason": null,
       "change": 6,
       "quantityAfter": 6,
-      "unitCost": 21.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 21,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:55:00"
     },
     {
@@ -2588,12 +2719,9 @@
       "change": 3,
       "quantityAfter": 3,
       "unitCost": 27.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:56:00"
     },
     {
@@ -2604,13 +2732,10 @@
       "reason": null,
       "change": 5,
       "quantityAfter": 5,
-      "unitCost": 30.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 30,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:57:00"
     },
     {
@@ -2622,12 +2747,9 @@
       "change": 8,
       "quantityAfter": 8,
       "unitCost": 16.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:58:00"
     },
     {
@@ -2639,12 +2761,9 @@
       "change": 1,
       "quantityAfter": 1,
       "unitCost": 9.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T08:59:00"
     },
     {
@@ -2656,12 +2775,9 @@
       "change": 30,
       "quantityAfter": 30,
       "unitCost": 7.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:00:00"
     },
     {
@@ -2673,12 +2789,9 @@
       "change": 14,
       "quantityAfter": 14,
       "unitCost": 8.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:01:00"
     },
     {
@@ -2689,13 +2802,10 @@
       "reason": null,
       "change": 5,
       "quantityAfter": 5,
-      "unitCost": 6.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 6,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:02:00"
     },
     {
@@ -2707,30 +2817,10 @@
       "change": 18,
       "quantityAfter": 18,
       "unitCost": 11.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:03:00"
-    },
-    {
-      "id": 92,
-      "productId": 65,
-      "userId": 1,
-      "type": "ADJUST",
-      "reason": null,
-      "change": 0,
-      "quantityAfter": 0,
-      "unitCost": 9.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-10-01T09:04:00"
     },
     {
       "id": 93,
@@ -2741,12 +2831,9 @@
       "change": 9,
       "quantityAfter": 9,
       "unitCost": 7.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:05:00"
     },
     {
@@ -2758,12 +2845,9 @@
       "change": 28,
       "quantityAfter": 28,
       "unitCost": 9.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:06:00"
     },
     {
@@ -2775,12 +2859,9 @@
       "change": 6,
       "quantityAfter": 6,
       "unitCost": 9.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:07:00"
     },
     {
@@ -2792,30 +2873,10 @@
       "change": 12,
       "quantityAfter": 12,
       "unitCost": 10.6,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:08:00"
-    },
-    {
-      "id": 97,
-      "productId": 70,
-      "userId": 1,
-      "type": "ADJUST",
-      "reason": null,
-      "change": 0,
-      "quantityAfter": 0,
-      "unitCost": 14.4,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
-      "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
-      "createdAt": "2026-10-01T09:09:00"
     },
     {
       "id": 98,
@@ -2825,13 +2886,10 @@
       "reason": null,
       "change": 9,
       "quantityAfter": 9,
-      "unitCost": 15.0,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "unitCost": 15,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:10:00"
     },
     {
@@ -2843,12 +2901,9 @@
       "change": 15,
       "quantityAfter": 15,
       "unitCost": 17.3,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:11:00"
     },
     {
@@ -2860,12 +2915,9 @@
       "change": 4,
       "quantityAfter": 4,
       "unitCost": 19.2,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:12:00"
     },
     {
@@ -2877,12 +2929,9 @@
       "change": 22,
       "quantityAfter": 22,
       "unitCost": 3.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:13:00"
     },
     {
@@ -2894,12 +2943,9 @@
       "change": 7,
       "quantityAfter": 7,
       "unitCost": 28.8,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:14:00"
     },
     {
@@ -2911,12 +2957,9 @@
       "change": 36,
       "quantityAfter": 36,
       "unitCost": 4.5,
-      "status": "APPLIED",
-      "supplierId": null,
-      "invoiceNo": null,
+      "deliveryId": null,
+      "writeOffId": null,
       "note": "First count",
-      "reviewedById": null,
-      "rejectReason": null,
       "createdAt": "2026-10-01T09:15:00"
     }
   ],

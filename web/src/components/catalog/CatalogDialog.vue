@@ -37,15 +37,16 @@ const title = computed(() => (props.item ? `Edit ${noun.value}: ${props.item.nam
 const form = reactive<CatalogForm>({})
 const nameError = ref<string | null>(null)
 
-// Each time it opens: fill with the item being edited, or empty for a new one
+// Each time it opens: fill with the item being edited, or empty for a new one (also at the start, so no field
+// is ever undefined)
 watch(
   () => props.open,
-  (open) => {
-    if (!open) return
+  () => {
     const source = (props.item ?? {}) as Record<string, unknown>
     for (const f of fields.value) form[f.key] = String(source[f.key] ?? '')
     nameError.value = null
   },
+  { immediate: true },
 )
 
 function save() {

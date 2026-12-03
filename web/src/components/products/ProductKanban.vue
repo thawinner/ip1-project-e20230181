@@ -66,7 +66,7 @@ function move(step: number) {
         :key="p.id"
         :product="p"
         :category-name="categoryName(p.categoryId)"
-        :supplier-name="supplierName(p.supplierId)"
+        :supplier-name="supplierName(p.preferredSupplierId)"
       />
     </div>
     <div v-if="all.length > gridShown" class="grid-foot">

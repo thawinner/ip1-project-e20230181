@@ -29,6 +29,7 @@ export function checkMovement(input: NewMovement, product: Product): MovementErr
 
   if (isWriteOff(reason) && !input.note?.trim()) errors.note = 'A note is required for this reason'
 
+  if (reason === 'RETURN_TO_SUPPLIER' && !input.supplierId) errors.supplierId = 'Choose the supplier you return it to'
   if (reason === 'PURCHASE') {
     if (!input.supplierId) errors.supplierId = 'Choose the supplier who delivered'
     if ((input.invoiceNo ?? '').trim().length > MAX_INVOICE_LENGTH) {

@@ -2,7 +2,7 @@
 import type { Id } from '@/types'
 
 export interface Activity {
-  id: Id
+  id: string // the move key
   who: string | null // manager only: who recorded it
   verb: string // "sent out"
   amount: string // "11 cases"

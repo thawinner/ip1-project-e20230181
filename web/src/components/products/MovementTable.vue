@@ -3,10 +3,10 @@ import { computed, ref, watch } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { formatDateTime, reasonLabel, signed } from '@/utils/format'
-import type { Id, StockMovement } from '@/types'
+import type { Id, Move } from '@/types'
 
 const props = defineProps<{
-  movements: StockMovement[]
+  movements: Move[]
   showBy: boolean
   userName: (id: Id) => string
   emptyText: string
@@ -46,7 +46,7 @@ const to = computed(() => Math.min(from.value + PER_PAGE, props.movements.length
           </tr>
         </thead>
         <tbody>
-          <tr v-for="m in rows" :key="m.id">
+          <tr v-for="m in rows" :key="m.key">
             <td class="nowrap">{{ formatDateTime(m.createdAt) }}</td>
             <td><span class="badge" :class="TYPE[m.type].css">{{ TYPE[m.type].label }}</span></td>
             <td>

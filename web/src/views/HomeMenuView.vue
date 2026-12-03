@@ -8,6 +8,7 @@ import { useCatalogStore } from '@/stores/catalog'
 import { useMovementStore } from '@/stores/movements'
 import { useProductStore } from '@/stores/products'
 import { lastVisit } from '@/utils/lastVisit'
+import { moveLink } from '@/utils/format'
 import { useCounts } from '@/composables/useCounts'
 import { useRecordDialog } from '@/composables/useRecordDialog'
 
@@ -51,11 +52,12 @@ const continueLink = computed<WaitingLink | null>(() => {
   const visit = lastVisit()
   if (!visit || visit.userId !== auth.user?.id) return null
   if (visit.kind === 'product') {
-    const p = products.byId(visit.id)
+    const p = products.byId(Number(visit.id))
     return p && (p.isActive || auth.isManager) ? { text: `Continue: ${p.name}`, to: `/products/${p.id}` } : null
   }
-  const canOpen = auth.isManager || movements.mine.some((m) => m.id === visit.id)
-  return canOpen ? { text: `Continue: Move #${visit.id}`, to: `/moves/${visit.id}` } : null
+  const canOpen = auth.isManager || movements.mine.some((m) => m.key === visit.id)
+  const name = visit.id.startsWith('w') ? `Write-off request #${visit.id.slice(1)}` : `Move #${visit.id}`
+  return canOpen ? { text: `Continue: ${name}`, to: moveLink({ key: visit.id }) } : null
 })
 
 const record = useRecordDialog()
