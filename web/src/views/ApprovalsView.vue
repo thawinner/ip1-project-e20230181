@@ -98,7 +98,7 @@ const groups = computed(() => groupRows(sortRows(rows.value, sort.value, SORT_KE
 
 // The move page pages through these rows, in the order shown
 const lastMoves = useLastMoves()
-watch(groups, (list) => (lastMoves.ids.value = list.flatMap((g) => g.rows.map((r) => r.movement.id))), {
+watch(groups, (list) => (lastMoves.ids.value = list.flatMap((g) => g.rows.map((r) => r.movement.key))), {
   immediate: true,
 })
 

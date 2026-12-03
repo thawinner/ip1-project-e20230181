@@ -104,7 +104,7 @@ const leadCols = computed(() => (props.selectable ? 1 : 0) + (props.showMoney ? 
               </RouterLink>
             </td>
             <td>{{ categoryName(p.categoryId) }}</td>
-            <td>{{ supplierName(p.supplierId) }}</td>
+            <td>{{ supplierName(p.preferredSupplierId) }}</td>
             <td class="num on-hand">
               {{ p.quantity }} <small>{{ unitWord(p.quantity, p.unit) }}</small>
               <StockBar :quantity="p.quantity" :reorder-level="p.reorderLevel" :target-level="p.targetLevel" />

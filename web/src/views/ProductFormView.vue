@@ -34,7 +34,8 @@ const form = reactive({
   name: '',
   sku: '',
   categoryId: null as Id | null,
-  supplierId: null as Id | null,
+  preferredSupplierId: null as Id | null,
+  otherSupplierIds: [] as Id[],
   unit: 'CASE' as Unit,
   costPrice: '',
   reorderLevel: '',
@@ -63,7 +64,8 @@ async function load() {
     name: p.name,
     sku: p.sku,
     categoryId: p.categoryId,
-    supplierId: p.supplierId,
+    preferredSupplierId: p.preferredSupplierId,
+    otherSupplierIds: p.supplierIds.filter((id) => id !== p.preferredSupplierId),
     unit: p.unit,
     costPrice: String(p.costPrice),
     reorderLevel: String(p.reorderLevel),
@@ -85,11 +87,18 @@ watch(
 
 const toNumber = (text: string) => (text.trim() === '' ? Number.NaN : Number(text))
 
+// The preferred supplier first, then the others ticked under it
+const supplierIds = computed(() => {
+  const others = form.otherSupplierIds.filter((id) => id !== form.preferredSupplierId)
+  return form.preferredSupplierId === null ? others : [form.preferredSupplierId, ...others]
+})
+
 const input = computed<ProductInput>(() => ({
   name: form.name,
   sku: form.sku.trim().toUpperCase(),
   categoryId: form.categoryId ?? 0,
-  supplierId: form.supplierId,
+  supplierIds: supplierIds.value,
+  preferredSupplierId: form.preferredSupplierId,
   unit: form.unit,
   costPrice: toNumber(form.costPrice),
   reorderLevel: toNumber(form.reorderLevel),
@@ -109,6 +118,7 @@ const supplierOptions = computed(() => [
   { value: null as Id | null, label: 'No supplier' },
   ...catalog.suppliers.map((s) => ({ value: s.id as Id | null, label: s.name })),
 ])
+const otherSuppliers = computed(() => catalog.suppliers.filter((s) => s.id !== form.preferredSupplierId))
 const unitOptions = UNITS.map((u) => ({ value: u, label: unitLabel(u).replace(/^./, (c) => c.toUpperCase()) }))
 
 async function save() {
@@ -207,7 +217,24 @@ onBeforeRouteLeave(() => {
               :options="categoryOptions"
               :error="errors.categoryId"
             />
-            <FormSelect id="product-supplierId" v-model="form.supplierId" label="Supplier" horizontal :options="supplierOptions" />
+            <FormSelect
+              id="product-preferredSupplierId"
+              v-model="form.preferredSupplierId"
+              label="Preferred supplier"
+              horizontal
+              help="Used for the reorder list and to preset deliveries"
+              :options="supplierOptions"
+              :error="errors.preferredSupplierId"
+            />
+            <div class="also" role="group" aria-labelledby="product-also">
+              <span id="product-also" class="also-label">Also bought from</span>
+              <div class="checks">
+                <label v-for="s in otherSuppliers" :key="s.id">
+                  <input v-model="form.otherSupplierIds" type="checkbox" :value="s.id" /> {{ s.name }}
+                </label>
+                <p v-if="!otherSuppliers.length" class="muted">No other suppliers yet.</p>
+              </div>
+            </div>
             <FormSelect
               id="product-unit"
               v-model="form.unit"
@@ -357,6 +384,39 @@ h2 {
   font-size: 14px;
 }
 
+/* A product can be bought from several suppliers; the preferred one is chosen above */
+.also {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.also-label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  padding-top: 6px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.checks p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
 /* Quantity is not typed here: a new product starts at 0 and only moves change it */
 .on-hand {
   display: grid;
@@ -376,6 +436,11 @@ h2 {
 }
 
 @media (max-width: 720px) {
+  .also {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
   .sheet {
     padding: 16px;
   }

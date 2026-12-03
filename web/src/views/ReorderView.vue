@@ -59,9 +59,9 @@ const GROUP_BYS: GroupOption<ReorderLine>[] = [
     id: 'supplier',
     label: 'Supplier',
     key: (l) => ({
-      id: l.product.supplierId ?? 0,
-      title: catalog.supplierName(l.product.supplierId),
-      order: l.product.supplierId ? catalog.supplierName(l.product.supplierId) : '~', // "No supplier" last
+      id: l.product.preferredSupplierId ?? 0,
+      title: catalog.supplierName(l.product.preferredSupplierId),
+      order: l.product.preferredSupplierId ? catalog.supplierName(l.product.preferredSupplierId) : '~', // "No supplier" last
     }),
   },
   {
@@ -76,7 +76,7 @@ const shown = computed(() => {
   const found = lines.value.filter(
     (l) =>
       !text ||
-      [l.product.name, l.product.sku, catalog.supplierName(l.product.supplierId)].some((v) => v.toLowerCase().includes(text)),
+      [l.product.name, l.product.sku, catalog.supplierName(l.product.preferredSupplierId)].some((v) => v.toLowerCase().includes(text)),
   )
   return applyFilters(found, FILTERS, filters.value)
 })

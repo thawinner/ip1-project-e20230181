@@ -3,10 +3,10 @@ import { computed } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { formatTime, reasonLabel } from '@/utils/format'
-import type { StockMovement } from '@/types'
+import type { Move } from '@/types'
 
 const props = defineProps<{
-  movement: StockMovement
+  movement: Move
   recordedBy: string
   reviewedBy: string // "" when nobody has reviewed it yet
   amount: string // "−2 packs"

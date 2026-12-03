@@ -15,8 +15,8 @@ import { useProductStore } from '@/stores/products'
 import { errorMessage } from '@/utils/errors'
 import { useToast } from '@/composables/useToast'
 import { useRecordDialog } from '@/composables/useRecordDialog'
-import { changeText, formatDateTime, formatLongDate, isToday, quantityText, reasonLabel, signed } from '@/utils/format'
-import type { Id, StockMovement } from '@/types'
+import { changeText, formatDateTime, formatLongDate, isToday, moveLink, quantityText, reasonLabel, signed } from '@/utils/format'
+import type { Id, Move } from '@/types'
 
 const auth = useAuthStore()
 const catalog = useCatalogStore()
@@ -41,7 +41,7 @@ onMounted(load)
 
 const firstName = (userId: Id) => catalog.userName(userId).split(' ')[0] ?? ''
 
-function describe(m: StockMovement) {
+function describe(m: Move) {
   const product = products.byId(m.productId)
   const n = Math.abs(m.change)
   return {
@@ -101,14 +101,14 @@ const tasks = computed<Task[]>(() => {
     const { name, signedAmount } = describe(m)
     const rejected = m.status === 'REJECTED'
     list.push({
-      id: `mine-${m.id}`,
+      id: `mine-${m.key}`,
       tone: rejected ? 'danger' : 'warn',
       icon: rejected ? 'alert' : 'clock',
       title: rejected ? `Rejected: ${name} ${signedAmount}` : `Waiting for the manager: ${name} ${signedAmount}`,
       detail: rejected
         ? `The manager: “${m.rejectReason ?? ''}”`
         : `${reasonLabel(m)} · ${formatDateTime(m.createdAt)}`,
-      link: { label: 'Open', to: `/moves/${m.id}` },
+      link: { label: 'Open', to: moveLink(m) },
     })
   }
   if (low.length) {
@@ -135,7 +135,7 @@ const summary = computed(() => {
   return `${today} · ${attention}`
 })
 
-function verb(m: StockMovement) {
+function verb(m: Move) {
   if (m.type === 'IN') return 'received'
   if (m.type === 'OUT') return 'sent out'
   return 'adjusted'
@@ -147,7 +147,7 @@ const activity = computed<Activity[]>(() => {
     const { name, amount } = describe(m)
     const status = m.status === 'APPLIED' ? '' : ` · ${m.status.toLowerCase()}`
     return {
-      id: m.id,
+      id: m.key,
       who: auth.isManager ? firstName(m.userId) : null,
       verb: verb(m),
       amount,

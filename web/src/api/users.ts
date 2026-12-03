@@ -32,6 +32,10 @@ async function check(input: AccountInput, id: Id | null): Promise<AccountInput> 
   if (same.some((u) => u.id !== id)) {
     throw new HttpError(409, 'This username is already taken', { username: 'This username is already taken' })
   }
+  const samePhone = await http.get<User[]>('/users', { phone: clean.phone })
+  if (samePhone.some((u) => u.id !== id)) {
+    throw new HttpError(409, 'This phone number is already used', { phone: 'This phone number is already used' })
+  }
   return clean
 }
 
@@ -47,19 +51,20 @@ export async function createUser(input: AccountInput, temporaryPassword: string)
     isActive: true,
     mustChangePassword: true,
     createdAt: now(),
+    updatedAt: now(),
   })
   await http.post('/passwords', { userId: user.id, password: temporaryPassword })
   return user
 }
 
 export async function updateUser(id: Id, input: AccountInput) {
-  return http.patch<User>(`/users/${id}`, await check(input, id))
+  return http.patch<User>(`/users/${id}`, { ...(await check(input, id)), updatedAt: now() })
 }
 
 // Story 10: deactivate (never delete) a storekeeper; not your own account
 export async function setActive(id: Id, active: boolean, me: User) {
   if (!active && id === me.id) throw new HttpError(400, 'You cannot deactivate your own account')
-  return http.patch<User>(`/users/${id}`, { isActive: active })
+  return http.patch<User>(`/users/${id}`, { isActive: active, updatedAt: now() })
 }
 
 // A new temporary password: the storekeeper must choose their own again at the next login
@@ -69,5 +74,5 @@ export async function resetPassword(id: Id, temporaryPassword: string) {
   const row = await passwordRow(id)
   if (row) await http.patch(`/passwords/${row.id}`, { password: temporaryPassword })
   else await http.post('/passwords', { userId: id, password: temporaryPassword })
-  return http.patch<User>(`/users/${id}`, { mustChangePassword: true })
+  return http.patch<User>(`/users/${id}`, { mustChangePassword: true, updatedAt: now() })
 }

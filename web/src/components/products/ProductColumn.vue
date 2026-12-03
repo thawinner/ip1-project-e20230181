@@ -33,7 +33,7 @@ const more = computed(() => Math.min(10, props.group.products.length - props.sho
       :key="p.id"
       :product="p"
       :category-name="categoryName(p.categoryId)"
-      :supplier-name="supplierName(p.supplierId)"
+      :supplier-name="supplierName(p.preferredSupplierId)"
     />
     <button v-if="more > 0" type="button" class="btn btn-outline more" @click="emit('show-more')">
       Show {{ more }} more

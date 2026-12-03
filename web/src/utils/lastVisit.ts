@@ -5,7 +5,7 @@ const KEY = 'shopstock-last'
 
 export interface LastVisit {
   kind: 'product' | 'move'
-  id: Id
+  id: string // a product id, or a move key ("12", "w3")
   userId: Id // so the next person on this computer does not see it
 }
 

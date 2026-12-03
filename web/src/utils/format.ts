@@ -1,4 +1,4 @@
-import type { MovementStatus, Reason, StockMovement, Unit } from '@/types'
+import type { Move, MoveStatus, Reason, StockMovement, Unit } from '@/types'
 
 const REASON_LABELS: Record<Reason, string> = {
   PURCHASE: 'Delivery', // shown as "Delivery"; the code stays PURCHASE like in the proposal
@@ -17,7 +17,7 @@ const UNIT_LABELS: Record<Unit, [string, string]> = {
   PIECE: ['piece', 'pieces'],
 }
 
-const STATUS_LABELS: Record<MovementStatus, string> = {
+const STATUS_LABELS: Record<MoveStatus, string> = {
   APPLIED: 'Applied',
   PENDING: 'Pending',
   REJECTED: 'Rejected',
@@ -51,8 +51,13 @@ export function unitLabel(unit: Unit) {
   return UNIT_LABELS[unit][0]
 }
 
-export function statusLabel(status: MovementStatus) {
+export function statusLabel(status: MoveStatus) {
   return STATUS_LABELS[status]
+}
+
+// /moves/12 for a stock movement, /moves/w3 for a write-off request
+export function moveLink(move: Pick<Move, 'key'>) {
+  return `/moves/${move.key}`
 }
 
 // Real minus sign, like "−2"

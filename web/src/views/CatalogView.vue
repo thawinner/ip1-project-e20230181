@@ -38,7 +38,7 @@ async function load() {
 onMounted(load)
 
 const productCount = (id: number) =>
-  products.all.filter((p) => (isCategories.value ? p.categoryId === id : p.supplierId === id)).length
+  products.all.filter((p) => (isCategories.value ? p.categoryId === id : p.supplierIds.includes(id))).length
 
 // Add / edit dialog
 const editing = ref<Category | Supplier | null>(null)

@@ -21,7 +21,7 @@ import { useToast } from '@/composables/useToast'
 import { errorMessage } from '@/utils/errors'
 import { changeText, formatFullDateTime, money, quantityText, reasonLabel, signed } from '@/utils/format'
 
-// From the route /moves/:id (props: true)
+// From the route /moves/:id (props: true): "12" is movement 12, "w3" is write-off request 3
 const props = defineProps<{ id: string }>()
 
 const auth = useAuthStore()
@@ -31,25 +31,29 @@ const products = useProductStore()
 const toast = useToast()
 const router = useRouter()
 
-const moveId = computed(() => Number(props.id))
-const validId = computed(() => Number.isInteger(moveId.value) && moveId.value > 0)
+const validId = computed(() => /^w?[1-9]\d*$/.test(props.id))
+const isRequest = computed(() => props.id.startsWith('w'))
 
 // "3 / 10 ‹ ›" through the list you came from (shown only when this move is in it)
 const listIds = useLastMoves().ids
-const position = computed(() => listIds.value.indexOf(moveId.value) + 1)
+const position = computed(() => listIds.value.indexOf(props.id) + 1)
 const go = (step: number) => router.push(`/moves/${listIds.value[position.value - 1 + step]}`)
 
 function load() {
   if (!validId.value) return
-  movements.fetchOne(moveId.value)
+  movements.fetchOne(props.id)
   if (!products.all.length) products.fetchAll()
 }
-watch(moveId, load, { immediate: true })
+watch(() => props.id, load, { immediate: true })
 
-const move = computed(() => (movements.current?.id === moveId.value ? movements.current : null))
+const move = computed(() => (movements.currentKey === props.id ? movements.current : null))
+// "Move #12", or "Write-off request #3" while it waits or after it was rejected
+const heading = computed(() =>
+  isRequest.value && move.value?.kind !== 'movement' ? `Write-off request #${props.id.slice(1)}` : `Move #${move.value?.id ?? props.id}`,
+)
 const product = computed(() => (move.value ? products.byId(move.value.productId) : undefined))
 watch(move, (m) => {
-  if (m) document.title = `ShopStock · Move #${m.id}`
+  if (m) document.title = `ShopStock · ${heading.value}`
 })
 
 const TYPE = {
@@ -101,6 +105,7 @@ const detailFields = computed<Field[]>(() => {
     fields.push({ label: 'Supplier', value: catalog.supplierName(m.supplierId) })
     fields.push({ label: 'Invoice no.', value: m.invoiceNo ?? '—', mono: !!m.invoiceNo })
   }
+  if (m.reason === 'RETURN_TO_SUPPLIER') fields.push({ label: 'Returned to', value: catalog.supplierName(m.supplierId) })
   if (m.reviewedById !== null) {
     fields.push({ label: m.status === 'REJECTED' ? 'Rejected by' : 'Approved by', value: reviewedBy.value })
   }
@@ -159,7 +164,7 @@ async function confirmReject(reason: string) {
   <template v-else>
     <div class="page-band">
       <div class="page-band-inner band">
-        <h1>Move #{{ moveId }}</h1>
+        <h1>{{ heading }}</h1>
         <RecordPager
           v-if="position > 0"
           class="pager-right"

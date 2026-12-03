@@ -23,7 +23,7 @@ import { useProductStore } from '@/stores/products'
 import { errorMessage, fieldErrors } from '@/utils/errors'
 import { changeText, money, quantityText, unitLabel, unitWord } from '@/utils/format'
 import type { AdjustErrors, MovementErrors } from '@/utils/movementRules'
-import type { NewMovement } from '@/types'
+import type { NewMovement, Product } from '@/types'
 
 // From the route /products/:id (props: true), so always a string
 const props = defineProps<{ id: string }>()
@@ -62,13 +62,21 @@ function go(step: number) {
   if (next) router.push(`/products/${next.id}`)
 }
 
+// The preferred supplier first; "(preferred)" only when there are several
+function supplierList(p: Product) {
+  if (!p.supplierIds.length) return catalog.supplierName(null)
+  const ids = [p.preferredSupplierId, ...p.supplierIds.filter((id) => id !== p.preferredSupplierId)]
+  const several = ids.length > 1
+  return ids.map((id, i) => catalog.supplierName(id) + (several && i === 0 ? ' (preferred)' : '')).join(', ')
+}
+
 const generalFields = computed<Field[]>(() => {
   const p = product.value
   if (!p) return []
   const fields: Field[] = [
     { label: 'SKU', value: p.sku, mono: true },
     { label: 'Category', value: catalog.categoryName(p.categoryId) },
-    { label: 'Supplier', value: catalog.supplierName(p.supplierId) },
+    { label: p.supplierIds.length > 1 ? 'Suppliers' : 'Supplier', value: supplierList(p) },
     { label: 'Storage unit', value: unitLabel(p.unit).replace(/^./, (c) => c.toUpperCase()) },
   ]
   return fields

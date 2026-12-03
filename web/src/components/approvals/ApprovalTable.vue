@@ -8,10 +8,10 @@ import { useFolded } from '@/composables/useFolded'
 import type { SortState } from '@/utils/sort'
 import { formatDateTime, money, reasonLabel, signed, unitWord } from '@/utils/format'
 import type { RowGroup } from '@/components/search/filters'
-import type { Id, Product, StockMovement } from '@/types'
+import type { Id, Product, Move } from '@/types'
 
 export interface ApprovalRow {
-  movement: StockMovement
+  movement: Move
   product: Product | undefined
   recordedBy: string
 }

@@ -41,5 +41,7 @@ export async function changePassword(user: User, current: string, next: string, 
     throw new HttpError(400, 'Current password is wrong', { current: 'Current password is wrong' })
   }
   await http.patch(`/passwords/${row.id}`, { password: next })
-  return http.patch<User>(`/users/${user.id}`, { mustChangePassword: false })
+  const d = new Date()
+  const updatedAt = new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 19)
+  return http.patch<User>(`/users/${user.id}`, { mustChangePassword: false, updatedAt })
 }

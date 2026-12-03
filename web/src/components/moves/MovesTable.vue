@@ -5,12 +5,12 @@ import GroupFold from '@/components/search/GroupFold.vue'
 import SortHeader from '@/components/search/SortHeader.vue'
 import { useFolded } from '@/composables/useFolded'
 import type { SortState } from '@/utils/sort'
-import { formatDateTime, money, reasonLabel, signed, unitWord } from '@/utils/format'
+import { formatDateTime, money, moveLink, reasonLabel, signed, unitWord } from '@/utils/format'
 import type { RowGroup } from '@/components/search/filters'
-import type { Product, StockMovement } from '@/types'
+import type { Product, Move } from '@/types'
 
 export interface MoveRow {
-  movement: StockMovement
+  movement: Move
   product: Product | undefined
   recordedBy: string
 }
@@ -58,11 +58,11 @@ const TYPE = {
         </tr>
         <tr
           v-for="{ movement: m, product, recordedBy } in isOpen(g.key) ? g.rows : []"
-          :key="m.id"
+          :key="m.key"
           :class="{ waiting: m.status === 'PENDING' }"
         >
           <td class="nowrap">
-            <RouterLink :to="`/moves/${m.id}`" class="date">{{ formatDateTime(m.createdAt) }}</RouterLink>
+            <RouterLink :to="moveLink(m)" class="date">{{ formatDateTime(m.createdAt) }}</RouterLink>
           </td>
           <td>
             <span class="product">

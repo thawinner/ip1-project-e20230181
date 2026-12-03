@@ -26,7 +26,7 @@ TODO
 
 **Which story did you cut from the MVP, and why?**
 
-I cut stock counts that storekeepers submit and the manager approves. They needed a sixth entity (StockCount), two more screens and a second approval flow next to write-offs, which is too much for one person in the time we have. The manager now adjusts stock directly after counting a product, with a note (story 8), so the counts can still be corrected.
+I cut stock counts that storekeepers submit and the manager approves. They needed another entity (StockCount), two more screens and a second approval flow next to write-offs, which is too much for one person in the time we have. The manager now adjusts stock directly after counting a product, with a note (story 8), so the counts can still be corrected.
 
 TODO
 
@@ -54,11 +54,11 @@ A component keeps what only it uses and can throw away: the text typed in a form
 TODO
 
 ## M2 Backend API (week 7)
-- [ ] API contract (`docs/api.md`) and ERD in `docs/`
-  - [ ] Each resource and its fields, with types and rules (lengths, ranges, required or optional)
-  - [ ] One table row per endpoint: method, path, body, success status, error statuses
-  - [ ] Which routes need a login and which role (login is added in week 8)
-  - [ ] `db.json` from M1 has the same shape as the contract
+- [x] API contract (`docs/api-contract.md`) and ERD in `docs/`
+  - [x] Each resource and its fields, with types and rules (lengths, ranges, required or optional)
+  - [x] One table row per endpoint: method, path, body, success status, error statuses
+  - [x] Which routes need a login and which role (login is added in week 8)
+  - [x] `db.json` from M1 has the same shape as the contract
 - [ ] NestJS API with one module per resource (controller, service, DTOs)
   - [ ] NestJS project created (`npx @nestjs/cli new api`)
   - [ ] First module built in memory, with DTOs and validation
@@ -69,7 +69,7 @@ TODO
 
 **Why did you choose this relation (1-N or N-N) between two of your entities?**
 
-TODO
+I chose N-N between Product and Supplier: one product can be bought from several suppliers and one supplier sells many products, so neither table can hold the other's id. The bridge table ProductSupplier holds one row per pair (the two ids together are the primary key) plus `isPreferred`, which the reorder list uses. I chose 1-N between Product and StockMovement: each movement belongs to exactly one product, so `productId` is in StockMovement. Product and User are also N-N in real life, but every link has its own data (how much, why, stock after, the cost that day), so StockMovement is an entity with its own id rather than a plain bridge: the same user can move the same product many times. WriteOff to StockMovement is 1-1: an approved request creates exactly one movement, and a pending or rejected one creates none, so only real stock changes are in the ledger.
 
 ## M3 Integrated app (week 9)
 
