@@ -29,7 +29,7 @@ Filters are named in the query (`/products?stock=low`, `/moves?status=pending`, 
 | 5 | Product page | `/products/:id` | both roles | 4, 5 |
 | 6 | New / Edit product | `/products/new`, `/products/:id/edit` | manager only | 7 |
 | 7 | Moves | `/moves` (staff: their own; manager: everyone's) | both roles | 6, 8 |
-| 8 | Move page | `/moves/:id` | both roles (staff: own moves only) | 6, 8 |
+| 8 | Move page | `/moves/:id` (`12` a stock movement, `w3` a write-off request) | both roles (staff: own moves only) | 6, 8 |
 | 9 | Approvals, Write-off history | `/approvals`, `/approvals/history` | manager only | 8 |
 | 10 | Reorder list | `/reorder` | manager only | 9 |
 | 11 | Monthly report, Moves by product | `/reports/monthly`, `/reports/moves-by-product` (`/reports` opens the first) | manager only | 9 |
@@ -55,7 +55,7 @@ Filters are named in the query (`/products?stock=low`, `/moves?status=pending`, 
 | `useAuthStore` | `user: User \| null`, `token` (saved in `localStorage`) | `login(input)`, `logout()`; `isLoggedIn`, `isManager`, `mustChangePassword` | The top bar, the home menu, the dashboard and the route guard all need to know who is logged in. |
 | `useProductStore` | `page: Page<Product>`, `loading`, `error`; `all: Product[]`; `current`, `currentLoading`, `currentError`, `currentNotFound` | `fetchPage(query)` (search, filters, `sort`, page), `fetchAll()`, `fetchOne(id)`, `save`, `setArchived`, `remove`, `replace(product)`, `byId(id)`; `lowStock` (quantity ≤ reorderLevel) | Products, the product page, the dashboard and Approvals all show products; a saved movement must change the quantity on every page. |
 | `useCatalogStore` | `categories`, `suppliers`, `users`, `loaded`, `error` | `fetchAll()` (once), `fetchUsers()` (manager); `categoryName(id)`, `supplierName(id)`, `userName(id)` | Products are grouped and filtered by category and supplier; a PURCHASE needs a supplier (story 4); Approvals shows who recorded each write-off. Loaded once, used on many pages. |
-| `useMovementStore` | `forProduct`, `mine`, `recent`, `pending`, `loading`, `error`, `saving`, `lastDelivery: { supplierId, invoiceNo } \| null` | `fetchByProduct(productId)`, `fetchMine()`, `fetchRecent()`, `fetchPending()`, `create(input)`, `approve(id)`, `reject(id, reason)`; `pendingCount` | A new movement changes the product's quantity, the dashboard and the approvals list. `lastDelivery` keeps the supplier and invoice of the delivery you are unpacking for the next product, so it must outlive one product page. |
+| `useMovementStore` | `forProduct`, `mine`, `recent`, `pending`, `loading`, `error`, `saving`, `current`, `currentKey`, `lastDelivery: { id, supplierId, invoiceNo, day } \| null` | `fetchByProduct(productId)`, `fetchMine()`, `fetchRecent()`, `fetchPending()`, `fetchOne(key)`, `create(input)` (a purchase goes to a delivery, a write-off becomes a request, the rest is a movement), `adjust(...)`, `approve(id)`, `reject(id, reason)`; `pendingCount` | Its lists hold moves (`Move`): stock movements from the ledger, plus the write-off requests that have not changed the stock (pending or rejected). A new movement changes the product's quantity, the dashboard and the approvals list. `lastDelivery` is the delivery you are unpacking: the next product with the same supplier and invoice, the same day, is added to it as a new line, so it must outlive one product page. |
 
 Stores call the service layer in `src/api/` (`http.ts` plus `auth.ts`, `products.ts`, `movements.ts`,
 `categories.ts`, `suppliers.ts`, `users.ts`); components never call `fetch` themselves.
@@ -135,7 +135,7 @@ Categories, Suppliers and My profile; staff see Today, Products, My moves and My
 | `AppIcon` | `name` (from `components/icons.ts`), `size?` | — | everywhere |
 | `AppLogo` | `size?` | — | login |
 | `StockBadge` | `product: Product` | — | "Low stock" when quantity ≤ reorderLevel, else "In stock" |
-| `StatusBadge` | `status: MovementStatus` | — | Applied / Pending / Rejected |
+| `StatusBadge` | `status: MoveStatus` | — | Applied / Pending / Rejected |
 | `FormField` | `id`, `label`, `v-model: string`, `type?`, `error?`, `help?`, `autocomplete?`, `multiline?`, `required?` (red *), `horizontal?` (label on the left), `mono?` | `update:modelValue` | every form |
 | `BaseDialog` | `open`, `title`, `size?`; slot with `.dialog-body` and `.dialog-foot` | `close` (×, Escape) | every dialog |
 | `ConfirmDialog` | `open`, `title`, `text`, `okLabel`, `danger?`, `busy?` | `confirm`, `cancel` | "Delete Drinks? This can't be undone." |
@@ -159,13 +159,14 @@ product chosen.
 ```
 RecordDialog                   "Receive stock" / "Send out stock"
 ├── FormSelect  Product *      "Choose a product" (active products)
-├── RecordStockPanel embedded  reason, quantity, supplier + invoice (Delivery), note; ids start with "dialog-"
+├── RecordStockPanel embedded  reason, quantity, supplier + invoice (Delivery), supplier (Return to supplier),
+│                              note; ids start with "dialog-"
 └── buttons                    Receive / Send out · Save & new · Cancel
 ```
 
 The whole form shows before a product is chosen; "All 58", "Up to target" and "Stock after" appear once one
 is, and what you typed stays. **Save & new** saves, keeps the dialog open and clears the product, so the next product of the same delivery keeps
-its supplier and invoice (`lastDelivery`).
+its supplier and invoice and is added to the same delivery (`lastDelivery`).
 
 ## 1. Log in: `/login`
 
@@ -241,7 +242,7 @@ ProductsView
 │       ├── ProductCard (×n)           picture, name, SKU, category · supplier, "58 cases", StockBadge, StockBar
 │       └── "Show 10 more"
 ├── list view (panel)
-│   ├── ProductList                    [tick box] · Product ▲ · Category · Supplier · On hand ▲ + StockBar · Reorder at ▲
+│   ├── ProductList                    [tick box] · Product ▲ · Category · Supplier (preferred) · On hand ▲ + StockBar · Reorder at ▲
 │   │                                  · Cost price ▲, Stock value ▲ (manager) · Status · + In · − Out;
 │   │                                  group rows that fold, with the group's stock value
 │   └── ListPager                      under the list: "Showing 1–10 of 16 products", Previous · 1 2 · Next,
@@ -295,7 +296,7 @@ ProductDetailView
         ├── ReasonChips              out: To the shop · Damaged · Expired · Return to supplier
         │                            in: Purchase · Return from shop
         ├── QuantityStepper          − [ ] +, quick amounts 1 · 5 · 10 · "All 58" (out) / "Up to target" (in)
-        ├── Supplier (select)        Purchase only
+        ├── Supplier (select)        Purchase (preset to the preferred supplier); "Return to" for Return to supplier
         ├── FormField  Invoice no.   Purchase only, optional, up to 30 characters
         ├── FormField  Note          required for write-offs
         ├── hint                     "Stock after: 52 cases" / "Waiting for the manager's approval. …"
@@ -319,7 +320,7 @@ On tablets and phones the order changes: Record stock first (the task), then the
 | `QuantityStepper` | `v-model: string`, `quickAmounts: { label, value }[]`, `help`, `error?` | `update:modelValue` | — |
 
 Defaults: Stock out starts with **To the shop**; Stock in starts with **Purchase** and the supplier and invoice
-from `lastDelivery`, else the product's own supplier. A link can open the page on one side (`?type=IN`).
+from `lastDelivery`, else the product's preferred supplier. A return to a supplier asks which supplier. A link can open the page on one side (`?type=IN`).
 
 **Validation in `RecordStockPanel`, with the message under the field.** The rules are in
 `src/utils/movementRules.ts` (`checkMovement`), which the mock API also uses, so both give the same words.
@@ -368,11 +369,11 @@ ApprovalsView
 
 | Component | Props | Events | State |
 |---|---|---|---|
-| `ApprovalsView` | — | — | **Store**: pending movements, products, users. **Local**: `search`, `filters`, `groupBy`, `sort` (oldest first), `selected`, `rejectingIds`, `busyId` |
+| `ApprovalsView` | — | — | **Store**: pending write-off requests, products, users. **Local**: `search`, `filters`, `groupBy`, `sort` (oldest first), `selected`, `rejectingIds`, `busyId` |
 | `ApprovalTable` | `groups`, `busyId`, `v-model:sort`, `v-model:selected` | `approve(id)`, `reject(id)` | **Local**: folded groups |
 | `RejectDialog` | `open: boolean`, `busy: boolean`, `serverError?`, `count?` | `confirm(reason)`, `cancel` | **Local**: `reason`, error "Please give a reason for rejecting" |
 
-Story 8: approving changes the stock; rejecting needs a reason. If the stock went down since the write-off was
+Story 8: approving a write-off request creates its stock movement; rejecting needs a reason and changes nothing. If the stock went down since the write-off was
 recorded, approving shows "Not enough stock: only N left". Both show a message when done. Ticked rows are approved
 one by one, so one that no longer fits the stock does not stop the others ("Not approved: #40: Not enough stock…").
 
@@ -424,7 +425,8 @@ MovesView
 | `MovesView` | `fixed?`, `group?` (from the route) | — | **Store**: `movements.page`, products, users. **Local**: `search`, `filters`, `groupBy`, `sort` (newest first), `page`, `perPage`. **URL**: `?type=`, `?status=`, `?reason=` |
 | `MovesTable` | `groups`, `showManager`, `appliedValue`, `v-model:sort` | — | **Local**: folded groups |
 
-Story 6: a storekeeper sees only their own moves, newest first, with their status. The mock filters, sorts and
+Story 6: a storekeeper sees only their own moves, newest first, with their status. The rows are stock movements and
+the write-off requests that have not changed the stock yet (Pending) or never will (Rejected). The mock filters, sorts and
 pages in the browser (`listMovements`, marked "mock only"); the real API does it in one query.
 
 ## 8. Move page: `/moves/:id`
@@ -432,13 +434,14 @@ pages in the browser (`listMovements`, marked "mock only"); the real API does it
 ```
 MoveDetailView
 ├── NotFoundView (unknown id, or another storekeeper's move: story 6) / LoadingState / ErrorState
-├── white band                       "Move #33" · "3 / 10" ‹ › (through the list you came from)
+├── white band                       "Move #33" or "Write-off request #3" (`/moves/w3`) · "3 / 10" ‹ ›
 ├── Approve · Reject                 manager, while the write-off waits (RejectDialog)
 ├── sheet
 │   ├── title                        "−2 packs", product name, Type, StatusBadge, date, picture
 │   ├── hint                         "Waiting for the manager's approval…" / "Rejected: <reason>"
 │   ├── FieldGroup  Move             product (link), type, reason, quantity, stock after ("Not changed yet")
-│   ├── FieldGroup  Details          recorded by, date, supplier + invoice (Purchase), approved / rejected by,
+│   ├── FieldGroup  Details          recorded by, date, supplier + invoice (Purchase), returned to (Return to
+│   │                                supplier), approved / rejected by,
 │   │                                unit cost + value (manager only)
 │   └── Note
 └── MoveHistory                      who recorded it and when; who approved or rejected it and why
@@ -475,7 +478,7 @@ CatalogView
 |---|---|---|---|
 | Add / edit | a name is needed | Name is required * | design |
 | Add / edit | no other with the same name (ignoring case) | This name is already used * | design |
-| Delete | not while products use it; a supplier also not while deliveries name it | Move or delete its products first | story 10 |
+| Delete | not while products use it; a supplier also not while it is on a product's list or deliveries or returns name it | Move or delete its products first | story 10 |
 
 The product count opens Products filtered by that category or supplier (`/products?category=2`). The checks are
 "mock only" in `src/api/categories.ts` and `suppliers.ts`; the API does them in M2.
@@ -499,7 +502,8 @@ ProductFormView                       /products/new and /products/:id/edit
 │                                     "Unsaved changes" · Cancel · Save product
 └── sheet
     ├── Product name *                big box, the SKU under it
-    ├── General                       SKU *, Category *, Supplier, Storage unit *
+    ├── General                       SKU *, Category *, Preferred supplier, Also bought from (tick boxes),
+    │                                 Storage unit *
     └── Stock                         "A new product starts at 0." Reorder level *, Target level *, Cost price *
 ```
 

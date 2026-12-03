@@ -26,7 +26,7 @@ TODO
 
 **Which story did you cut from the MVP, and why?**
 
-I cut stock counts that storekeepers submit and the manager approves. They needed a sixth entity (StockCount), two more screens and a second approval flow next to write-offs, which is too much for one person in the time we have. The manager now adjusts stock directly after counting a product, with a note (story 8), so the counts can still be corrected.
+I cut stock counts that storekeepers submit and the manager approves. They needed another entity (StockCount), two more screens and a second approval flow next to write-offs, which is too much for one person in the time we have. The manager now adjusts stock directly after counting a product, with a note (story 8), so the counts can still be corrected.
 
 TODO
 
@@ -69,7 +69,7 @@ TODO
 
 **Why did you choose this relation (1-N or N-N) between two of your entities?**
 
-I chose 1-N between Product and StockMovement: one product has many movements, but each movement belongs to exactly one product, so the foreign key `productId` is in StockMovement. Product and User are really N-N (many storekeepers move many products), but each link carries its own data (how much, why, stock after, the cost that day, status), so I resolved it with StockMovement as a bridge table with its own id: the same user can move the same product many times. Movements are never edited, and a product with movements is archived instead of deleted, so the history stays complete.
+I chose N-N between Product and Supplier: one product can be bought from several suppliers and one supplier sells many products, so neither table can hold the other's id. The bridge table ProductSupplier holds one row per pair (the two ids together are the primary key) plus `isPreferred`, which the reorder list uses. I chose 1-N between Product and StockMovement: each movement belongs to exactly one product, so `productId` is in StockMovement. Product and User are also N-N in real life, but every link has its own data (how much, why, stock after, the cost that day), so StockMovement is an entity with its own id rather than a plain bridge: the same user can move the same product many times. WriteOff to StockMovement is 1-1: an approved request creates exactly one movement, and a pending or rejected one creates none, so only real stock changes are in the ledger.
 
 ## M3 Integrated app (week 9)
 
