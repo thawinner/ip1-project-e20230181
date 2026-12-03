@@ -20,11 +20,11 @@ As a manager, I want to add a storekeeper account so that a new employee can use
 
 ### US-02 · Log in (Both)
 As a user, I want to log in so that I see the pages for my role.
-- AC1: Correct username and password take staff to /dashboard and a manager to /manager/dashboard; the user stays logged in after a page reload until the 1-hour session ends.
+- AC1: Correct username and password take each role to its own home menu at /, with Today one tile away at /dashboard; the user stays logged in after a page reload until the 1-hour session ends.
 - AC2: A wrong username or a wrong password shows the same message, "Invalid username or password", and no token is stored.
 - AC3: A deactivated account sees "This account is deactivated" and cannot log in.
 - AC4: Staff see only Dashboard, Products and My movements in the menu; a manager also sees Dashboard, Approvals, Reorder list, Movements, Staff, Categories and Suppliers. Opening a page of the other role shows a 403 page with a link back to the home page.
-- AC5: Any user can change their password with their current password; a wrong current password shows "Current password is incorrect".
+- AC5: Any user can change their password with their current password; a wrong current password shows "Current password is wrong".
 - AC6: Clicking their name in the menu opens My profile: their own name, role, username, phone and date added, a Change password button, and what of theirs needs attention; no other user's phone number is shown.
 
 ### US-03 · Find a product (Staff)
