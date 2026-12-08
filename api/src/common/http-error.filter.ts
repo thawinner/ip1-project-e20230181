@@ -1,4 +1,10 @@
-import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  Catch,
+  ExceptionFilter,
+  HttpException,
+  Logger,
+} from '@nestjs/common';
 import type { Response } from 'express';
 
 interface ErrorBody {
@@ -16,16 +22,19 @@ export class HttpErrorFilter implements ExceptionFilter {
 
     if (!(exception instanceof HttpException)) {
       this.logger.error(exception);
-      res.status(500).json({ statusCode: 500, message: 'Something went wrong, please try again' });
+      const message = 'Something went wrong, please try again';
+      res.status(500).json({ statusCode: 500, message });
       return;
     }
 
     const statusCode = exception.getStatus();
     const body = exception.getResponse();
-    const { message, fields }: ErrorBody = typeof body === 'string' ? { message: body } : body;
+    const { message, fields }: ErrorBody =
+      typeof body === 'string' ? { message: body } : body;
     res.status(statusCode).json({
       statusCode,
-      message: (Array.isArray(message) ? message[0] : message) ?? exception.message,
+      message:
+        (Array.isArray(message) ? message[0] : message) ?? exception.message,
       ...(fields && { fields }),
     });
   }
