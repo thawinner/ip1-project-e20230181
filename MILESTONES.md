@@ -59,9 +59,9 @@ TODO
   - [x] One table row per endpoint: method, path, body, success status, error statuses
   - [x] Which routes need a login and which role (login is added in week 8)
   - [x] `db.json` from M1 has the same shape as the contract
-- [ ] NestJS API with one module per resource (controller, service, DTOs)
+- [x] NestJS API with one module per resource (controller, service, DTOs)
   - [ ] NestJS project created (`npx @nestjs/cli new api`)
-  - [ ] First module built in memory, with DTOs and validation
+  - [x] First module built in memory, with DTOs and validation
 - [ ] Prisma schema, migrations and a seed script; PostgreSQL runs in Docker
 - [ ] CRUD endpoints for at least 3 entities, with server-side validation
 - [ ] Correct status codes (200, 201, 204, 400, 404) and consistent error JSON
