@@ -17,6 +17,22 @@ services:
       timeout: 3s
       retries: 10
 
+  # A web page to look at the database: http://localhost:5050
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: shopstock-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: shopstock # local only
+    ports:
+      - '5050:80'
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      db:
+        condition: service_healthy
+
 # Keeps the data when the container is removed; docker compose down -v deletes it
 volumes:
   db-data:
+  pgadmin-data:
