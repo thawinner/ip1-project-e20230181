@@ -44,6 +44,6 @@ export class CategoriesController {
   @Delete(':id')
   @HttpCode(204)
   remove(@Param('id', ParseIntPipe) id: number) {
-    this.categories.remove(id);
+    return this.categories.remove(id);
   }
 }

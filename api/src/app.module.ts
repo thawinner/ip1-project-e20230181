@@ -3,11 +3,12 @@ import { APP_FILTER, APP_PIPE } from '@nestjs/core';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { CategoriesModule } from './categories/categories.module.js';
+import { PrismaModule } from './prisma/prisma.module.js';
 import { HttpErrorFilter } from './common/http-error.filter.js';
 import { createValidationPipe } from './common/validation.pipe.js';
 
 @Module({
-  imports: [CategoriesModule],
+  imports: [PrismaModule, CategoriesModule],
   controllers: [AppController],
   providers: [
     AppService,
