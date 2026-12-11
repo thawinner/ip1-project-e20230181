@@ -4,7 +4,7 @@ import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { PrismaPg } from '@prisma/adapter-pg';
 import bcrypt from 'bcryptjs';
-import { PrismaClient } from '../generated/prisma/client.js';
+import { PrismaClient } from '../src/generated/prisma/client.js';
 import type {
   MovementType,
   Reason,
@@ -12,7 +12,7 @@ import type {
   Unit,
   WriteOffReason,
   WriteOffStatus,
-} from '../generated/prisma/enums.js';
+} from '../src/generated/prisma/enums.js';
 
 interface Mock {
   users: {

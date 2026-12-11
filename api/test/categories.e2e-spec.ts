@@ -3,10 +3,12 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
+import { PrismaService } from '../src/prisma/prisma.service.js';
 
-// Each test starts a new app, so the in-memory list starts empty
+// Runs on the test database (vitest.config.e2e.ts); each test starts with empty tables and ids from 1
 describe('Categories (e2e)', () => {
   let app: INestApplication<App>;
+  let prisma: PrismaService;
   const api = () => request(app.getHttpServer());
 
   beforeEach(async () => {
@@ -15,6 +17,10 @@ describe('Categories (e2e)', () => {
     }).compile();
     app = moduleRef.createNestApplication();
     await app.init();
+    prisma = app.get(PrismaService);
+    await prisma.$executeRawUnsafe(
+      'TRUNCATE "StockMovement", "WriteOff", "Delivery", "ProductSupplier", "Product", "Supplier", "Category", "User" RESTART IDENTITY',
+    );
   });
 
   afterEach(async () => {
@@ -91,6 +97,35 @@ describe('Categories (e2e)', () => {
     const res = await api().delete('/categories/1').expect(204);
     expect(res.text).toBe('');
     await api().get('/categories/1').expect(404);
+  });
+
+  it('DELETE a category that products use: 409', async () => {
+    await api().post('/categories').send({ name: 'Drinks' });
+    await prisma.product.create({
+      data: {
+        sku: 'DRK-0001',
+        name: 'Water',
+        categoryId: 1,
+        unit: 'CASE',
+        costPrice: 1,
+        reorderLevel: 5,
+        targetLevel: 10,
+      },
+    });
+    const res = await api().delete('/categories/1').expect(409);
+    expect(res.body).toEqual({
+      statusCode: 409,
+      message: 'Move or delete its products first',
+    });
+    await api().get('/categories/1').expect(200);
+  });
+
+  it('PATCH can keep its own name in another case; ids are not reused', async () => {
+    await api().post('/categories').send({ name: 'Drinks' });
+    await api().patch('/categories/1').send({ name: 'DRINKS' }).expect(200);
+    await api().delete('/categories/1').expect(204);
+    const res = await api().post('/categories').send({ name: 'Snacks' });
+    expect(res.body.id).toBe(2);
   });
 
   it('a missing id: 404 "Not found" for GET, PATCH and DELETE', async () => {

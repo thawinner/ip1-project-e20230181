@@ -2,7 +2,7 @@
 // one preferred supplier per product) are added as SQL in the first migration.
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
