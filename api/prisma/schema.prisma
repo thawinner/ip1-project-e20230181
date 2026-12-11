@@ -1,4 +1,5 @@
-// The tables come in step 3.3, from docs/erd.md
+// The 8 tables from docs/erd.md. Rules Prisma cannot write here (CHECKs, names unique ignoring case,
+// one preferred supplier per product) are added as SQL in the first migration.
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -6,4 +7,187 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  STAFF
+  MANAGER
+}
+
+enum Unit {
+  CASE
+  BOX
+  BAG
+  PACK
+  PIECE
+}
+
+enum MovementType {
+  IN
+  OUT
+  ADJUST
+}
+
+enum Reason {
+  PURCHASE
+  RETURN_FROM_SHOP
+  TO_SHOP
+  DAMAGED
+  EXPIRED
+  RETURN_TO_SUPPLIER
+}
+
+enum WriteOffReason {
+  DAMAGED
+  EXPIRED
+  RETURN_TO_SUPPLIER
+}
+
+enum WriteOffStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id                 Int      @id @default(autoincrement())
+  fullName           String   @db.VarChar(60)
+  username           String   @unique @db.VarChar(20) // saved in lower case
+  phone              String   @unique @db.VarChar(10)
+  passwordHash       String   @db.VarChar(60)
+  role               Role     @default(STAFF)
+  isActive           Boolean  @default(true)
+  mustChangePassword Boolean  @default(true)
+  createdAt          DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  deliveries        Delivery[]
+  movements         StockMovement[]
+  writeOffsAsked    WriteOff[]      @relation("RequestedBy")
+  writeOffsReviewed WriteOff[]      @relation("ReviewedBy")
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(50)
+  description String   @default("") @db.VarChar(200)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  products Product[]
+}
+
+model Supplier {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(80)
+  phone     String   @default("") @db.VarChar(10)
+  email     String   @default("") @db.VarChar(100)
+  address   String   @default("") @db.VarChar(200)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  products   ProductSupplier[]
+  deliveries Delivery[]
+  writeOffs  WriteOff[]
+}
+
+model Product {
+  id           Int      @id @default(autoincrement())
+  sku          String   @unique @db.VarChar(8)
+  name         String   @db.VarChar(100)
+  categoryId   Int
+  unit         Unit
+  costPrice    Decimal  @db.Decimal(10, 2)
+  quantity     Int      @default(0) // kept equal to the last quantityAfter in the ledger
+  reorderLevel Int
+  targetLevel  Int
+  isActive     Boolean  @default(true) // false = archived
+  imageUrl     String?
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  category  Category          @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  suppliers ProductSupplier[]
+  writeOffs WriteOff[]
+  movements StockMovement[]
+
+  @@index([categoryId])
+}
+
+// The N-N bridge between Product and Supplier
+model ProductSupplier {
+  productId   Int
+  supplierId  Int
+  isPreferred Boolean @default(false)
+
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  supplier Supplier @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+
+  @@id([productId, supplierId])
+  @@index([supplierId])
+}
+
+model Delivery {
+  id           Int      @id @default(autoincrement())
+  supplierId   Int
+  invoiceNo    String?  @db.VarChar(30)
+  receivedById Int
+  receivedAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  supplier   Supplier        @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  receivedBy User            @relation(fields: [receivedById], references: [id], onDelete: Restrict)
+  lines      StockMovement[]
+
+  @@index([supplierId])
+  @@index([receivedAt])
+}
+
+// A request: it changes the stock only when approved, through one StockMovement
+model WriteOff {
+  id            Int            @id @default(autoincrement())
+  productId     Int
+  reason        WriteOffReason
+  quantity      Int
+  note          String         @db.VarChar(200)
+  supplierId    Int? // RETURN_TO_SUPPLIER only
+  status        WriteOffStatus @default(PENDING)
+  requestedById Int
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  reviewedById  Int?
+  reviewedAt    DateTime?      @db.Timestamptz(3)
+  rejectReason  String?        @db.VarChar(200)
+
+  product     Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+  supplier    Supplier?      @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  requestedBy User           @relation("RequestedBy", fields: [requestedById], references: [id], onDelete: Restrict)
+  reviewedBy  User?          @relation("ReviewedBy", fields: [reviewedById], references: [id], onDelete: Restrict)
+  movement    StockMovement?
+
+  @@index([status])
+  @@index([productId, createdAt])
+}
+
+// The ledger: one row per real change of stock, never edited or deleted
+model StockMovement {
+  id            Int          @id @default(autoincrement())
+  productId     Int
+  userId        Int
+  type          MovementType
+  reason        Reason? // null for ADJUST
+  change        Int
+  quantityAfter Int
+  unitCost      Decimal      @db.Decimal(10, 2)
+  deliveryId    Int?
+  writeOffId    Int?         @unique
+  note          String?      @db.VarChar(200)
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+
+  product  Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  delivery Delivery? @relation(fields: [deliveryId], references: [id], onDelete: Restrict)
+  writeOff WriteOff? @relation(fields: [writeOffId], references: [id], onDelete: Restrict)
+
+  @@index([productId, createdAt])
+  @@index([userId, createdAt])
+  @@index([deliveryId])
 }
