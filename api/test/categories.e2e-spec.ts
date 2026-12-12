@@ -1,26 +1,17 @@
 import { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
-import { AppModule } from '../src/app.module.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
+import { startTestApp } from './test-app.js';
 
-// Runs on the test database (vitest.config.e2e.ts); each test starts with empty tables and ids from 1
+// Each test starts with empty tables (test/test-app.ts)
 describe('Categories (e2e)', () => {
   let app: INestApplication<App>;
   let prisma: PrismaService;
   const api = () => request(app.getHttpServer());
 
   beforeEach(async () => {
-    const moduleRef = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-    app = moduleRef.createNestApplication();
-    await app.init();
-    prisma = app.get(PrismaService);
-    await prisma.$executeRawUnsafe(
-      'TRUNCATE "StockMovement", "WriteOff", "Delivery", "ProductSupplier", "Product", "Supplier", "Category", "User" RESTART IDENTITY',
-    );
+    ({ app, prisma } = await startTestApp());
   });
 
   afterEach(async () => {
