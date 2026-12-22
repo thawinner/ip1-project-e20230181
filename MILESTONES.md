@@ -63,8 +63,12 @@ TODO
   - [x] NestJS project created (`npx @nestjs/cli new api`)
   - [x] First module built in memory, with DTOs and validation
 - [x] Prisma schema, migrations and a seed script; PostgreSQL runs in Docker
+  - [x] In-memory services replaced with Prisma, with the same routes and status codes
+  - [x] `.env.example` and `prisma/migrations` committed; `.env` never committed
 - [ ] CRUD endpoints for at least 3 entities, with server-side validation
+- [ ] A transaction wherever two writes must succeed or fail together
 - [ ] Correct status codes (200, 201, 204, 400, 404) and consistent error JSON
+- [ ] README: how to start the database, migrate, seed and run the API
 - [ ] Tagged `m2`
 
 **Why did you choose this relation (1-N or N-N) between two of your entities?**
