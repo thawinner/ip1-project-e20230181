@@ -1,18 +1,12 @@
 import { Transform, Type } from 'class-transformer';
-import {
-  IsIn,
-  IsInt,
-  IsOptional,
-  IsString,
-  MaxLength,
-  Min,
-} from 'class-validator';
+import { IsIn, IsInt, IsOptional, IsString, MaxLength } from 'class-validator';
+import { PageQueryDto } from '../../common/page-query.dto.js';
 import { Trim } from '../../common/trim.decorator.js';
 
 export const PRODUCT_SORTS = ['name', 'quantity', 'reorder', 'cost', 'value'];
 
 // GET /products?…: every value arrives as text, so numbers are converted first (@Type)
-export class ProductQueryDto {
+export class ProductQueryDto extends PageQueryDto {
   @Trim()
   @IsOptional()
   @MaxLength(100, { message: 'Search can have at most 100 characters' })
@@ -55,17 +49,4 @@ export class ProductQueryDto {
   @IsOptional()
   @IsIn(['asc', 'desc'], { message: 'dir must be asc or desc' })
   dir: 'asc' | 'desc' = 'asc';
-
-  @Type(() => Number)
-  @IsOptional()
-  @Min(1, { message: 'page must be a whole number, 1 or more' })
-  @IsInt({ message: 'page must be a whole number, 1 or more' })
-  page: number = 1;
-
-  // Above 50 is cut to 50 by the service, as the contract says
-  @Type(() => Number)
-  @IsOptional()
-  @Min(1, { message: 'perPage must be a whole number, 1 or more' })
-  @IsInt({ message: 'perPage must be a whole number, 1 or more' })
-  perPage: number = 10;
 }

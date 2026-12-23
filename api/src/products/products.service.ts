@@ -9,6 +9,7 @@ import { isPrismaError } from '../prisma/prisma-errors.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { CreateProductDto } from './dto/create-product.dto.js';
 import type { ProductQueryDto } from './dto/product-query.dto.js';
+import { MAX_PER_PAGE } from '../common/page-query.dto.js';
 import type { UpdateProductDto } from './dto/update-product.dto.js';
 
 // The supplier links are read with every product, to build supplierIds and preferredSupplierId
@@ -18,8 +19,6 @@ const withSuppliers = {
 
 type ProductRow = Prisma.ProductGetPayload<{ include: typeof withSuppliers }>;
 type Tx = Prisma.TransactionClient;
-
-const MAX_PER_PAGE = 50;
 
 // The sort names in the contract, and the column each one uses
 const SORT_COLUMNS: Record<
