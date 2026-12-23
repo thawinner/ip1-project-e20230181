@@ -8,8 +8,10 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
+import { ProductQueryDto } from './dto/product-query.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { ProductsService } from './products.service.js';
 
@@ -17,6 +19,17 @@ import { ProductsService } from './products.service.js';
 @Controller('products')
 export class ProductsController {
   constructor(private readonly products: ProductsService) {}
+
+  @Get()
+  findPage(@Query() query: ProductQueryDto) {
+    return this.products.findPage(query);
+  }
+
+  // Before ':id', so "options" is not read as an id
+  @Get('options')
+  options() {
+    return this.products.options();
+  }
 
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
