@@ -68,7 +68,7 @@ TODO
 - [x] CRUD endpoints for at least 3 entities, with server-side validation
 - [x] A transaction wherever two writes must succeed or fail together
 - [ ] Correct status codes (200, 201, 204, 400, 404) and consistent error JSON
-- [ ] README: how to start the database, migrate, seed and run the API
+- [x] README: how to start the database, migrate, seed and run the API
 - [ ] Tagged `m2`
 
 **Why did you choose this relation (1-N or N-N) between two of your entities?**
