@@ -1,7 +1,5 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_PIPE } from '@nestjs/core';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { SuppliersModule } from './suppliers/suppliers.module.js';
 import { ProductsModule } from './products/products.module.js';
@@ -18,9 +16,7 @@ import { createValidationPipe } from './common/validation.pipe.js';
     ProductsModule,
     DeliveriesModule,
   ],
-  controllers: [AppController],
   providers: [
-    AppService,
     // Registered here, not in main.ts, so the e2e tests get them too
     { provide: APP_PIPE, useFactory: createValidationPipe },
     { provide: APP_FILTER, useClass: HttpErrorFilter },

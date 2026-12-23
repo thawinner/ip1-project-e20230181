@@ -42,7 +42,8 @@ server). Low stock = active and `quantity <= reorderLevel`. The supplier list is
 ProductSupplier; the preferred supplier is used by the reorder list and to preset deliveries.
 Messages: "SKU must be 3 letters, a dash and 4 digits, like DRK-0001", "Name is required", "Name can have at
 most 100 characters", "Choose a category", "Choose a supplier", "Choose a preferred supplier", "Choose a storage
-unit", "Cost price must be 0 or more", "Cost price can have at most 2 decimal places", "Reorder level must be a
+unit", "Cost price must be 0 or more", "Cost price can have at most 2 decimal places", "Cost price is too high"
+(above 99,999,999.99, the most the database column holds), "Reorder level must be a
 whole number, 0 or more", "Reorder level can be at most 10,000", "Target level must be a whole number, 1 or
 more", "Target level can be at most 10,000", "Target level must be higher than the reorder level", "SKU already
 exists" (409), "Archive it instead" (409).
@@ -62,10 +63,13 @@ with a letter and a number", "This username is already taken" (409), "This phone
 `receivedById` (int, set by the server: who received it), `receivedAt` (ISO 8601, set by the server), `lines`
 (StockMovement[], in answers only: one `PURCHASE` movement per product). The body to create one sends
 `supplierId`, `invoiceNo` and `lines`: 1–50 of `{ productId, quantity }`, each product once, active, quantity
-1–10,000. A product delivered by a supplier that is not yet on its supplier list gets that supplier added (not
-preferred). The user who received a delivery can add lines to it on the same day; after that it is closed.
+1–10,000. A product delivered by a supplier that is not yet on its supplier list gets that supplier added; it
+becomes the preferred one only if the product had no supplier yet. The user who received a delivery can add lines
+to it on the same day (in Phnom Penh time); after that it is closed. The delivery, its movements and the new
+quantities are saved in one transaction: if one line is refused, nothing is saved.
 Messages: "Choose the supplier who delivered", "Invoice number can have at most 30 characters", "Add at least one
-product", "A product can be on a delivery only once", "Quantity must be a whole number from 1 to 10,000", "This
+product", "A delivery can have at most 50 products", "Choose a product" (a `productId` that does not exist), "A
+product can be on a delivery only once", "Quantity must be a whole number from 1 to 10,000", "This
 product is archived. Restore it first" (409), "This delivery can no longer be changed" (409).
 
 **WriteOff**: `id` (int), `productId` (int, existing active product), `reason` (`DAMAGED` | `EXPIRED` |
@@ -105,6 +109,10 @@ difference to adjust", "A note is required for an adjustment", "This product is 
 Auth: **Public** = no token needed; **Logged in** = any role; **Manager** = manager only. Every route that is not
 public answers 401 without a valid token, and a Manager route answers 403 to staff. These two are not repeated
 in the tables. An `:id` that is not a whole number answers 400.
+
+Built in M2: categories, suppliers, products and deliveries, without login (the Auth column is enforced from M3;
+until then a delivery is recorded as received by the first active manager). Write-offs, stock movements, users and
+auth come in M3, and reports in M4.
 
 ### Categories and suppliers
 
