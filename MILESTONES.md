@@ -59,13 +59,17 @@ TODO
   - [x] One table row per endpoint: method, path, body, success status, error statuses
   - [x] Which routes need a login and which role (login is added in week 8)
   - [x] `db.json` from M1 has the same shape as the contract
-- [ ] NestJS API with one module per resource (controller, service, DTOs)
-  - [ ] NestJS project created (`npx @nestjs/cli new api`)
-  - [ ] First module built in memory, with DTOs and validation
-- [ ] Prisma schema, migrations and a seed script; PostgreSQL runs in Docker
-- [ ] CRUD endpoints for at least 3 entities, with server-side validation
-- [ ] Correct status codes (200, 201, 204, 400, 404) and consistent error JSON
-- [ ] Tagged `m2`
+- [x] NestJS API with one module per resource (controller, service, DTOs)
+  - [x] NestJS project created (`npx @nestjs/cli new api`)
+  - [x] First module built in memory, with DTOs and validation
+- [x] Prisma schema, migrations and a seed script; PostgreSQL runs in Docker
+  - [x] In-memory services replaced with Prisma, with the same routes and status codes
+  - [x] `.env.example` and `prisma/migrations` committed; `.env` never committed
+- [x] CRUD endpoints for at least 3 entities, with server-side validation
+- [x] A transaction wherever two writes must succeed or fail together
+- [x] Correct status codes (200, 201, 204, 400, 404) and consistent error JSON
+- [x] README: how to start the database, migrate, seed and run the API
+- [x] Tagged `m2`
 
 **Why did you choose this relation (1-N or N-N) between two of your entities?**
 

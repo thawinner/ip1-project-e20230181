@@ -1,0 +1,38 @@
+# The database for development: docker compose up -d
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: shopstock-db
+    environment:
+      POSTGRES_USER: shopstock
+      POSTGRES_PASSWORD: shopstock # local only, never a real password
+      POSTGRES_DB: shopstock
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U shopstock -d shopstock']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # A web page to look at the database: http://localhost:5050
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: shopstock-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: shopstock # local only
+    ports:
+      - '5050:80'
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      db:
+        condition: service_healthy
+
+# Keeps the data when the container is removed; docker compose down -v deletes it
+volumes:
+  db-data:
+  pgadmin-data:
