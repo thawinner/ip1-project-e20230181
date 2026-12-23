@@ -65,7 +65,7 @@ TODO
 - [x] Prisma schema, migrations and a seed script; PostgreSQL runs in Docker
   - [x] In-memory services replaced with Prisma, with the same routes and status codes
   - [x] `.env.example` and `prisma/migrations` committed; `.env` never committed
-- [ ] CRUD endpoints for at least 3 entities, with server-side validation
+- [x] CRUD endpoints for at least 3 entities, with server-side validation
 - [ ] A transaction wherever two writes must succeed or fail together
 - [ ] Correct status codes (200, 201, 204, 400, 404) and consistent error JSON
 - [ ] README: how to start the database, migrate, seed and run the API
