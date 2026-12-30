@@ -77,9 +77,11 @@ I chose N-N between Product and Supplier: one product can be bought from several
 
 ## M3 Integrated app (week 9)
 
+- [ ] `User` model with a role, and the relations that say who owns what
 - [ ] Frontend calls the real API; the mock is gone
 - [ ] Registration, login, logout; passwords hashed
 - [ ] Guards on the API for authentication, roles and ownership
+- [ ] API contract updated: which routes need a login, which role, and which return 403
 - [ ] Route guards in Vue; the UI hides what a role cannot do
 - [ ] Security checklist from week 9 run on the app; findings fixed or listed
 - [ ] 3-minute demo in the practice session
